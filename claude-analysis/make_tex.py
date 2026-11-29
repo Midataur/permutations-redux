@@ -22,7 +22,7 @@ DST = sys.argv[2] if len(sys.argv) > 2 else "report.tex"
 # Edit these when a new version of the report is made.
 VERSION = "Version 17"
 SUBTITLE = "Decompilation, probes between the models, and the wandb history"
-DATE = "28 November 2026"
+DATE = "29 November 2026"
 EXPECTED_TITLE = "Tests on two trained models, and a training experiment on four more: `torn-bigger-13` (general transpositions, $S_{25}$) and `elem-partitioned-long-boosted-1` (elementary transpositions)"
 FIGURE_CAPTION_FOR_FILE_LINE = {
     # the line "**Figure:** `fig_accuracy_vs_hops.png` (...)" in section 3.3 stands for the picture itself

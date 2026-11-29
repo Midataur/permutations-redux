@@ -1,0 +1,9 @@
+g_plant10_b8 0 {'touch_own': 0.5, 'touch_next': 0.504, 'hop_own': 0.5, 'hop_next': 0.502}
+g_plant10_b8 1 {'touch_own': 0.625, 'touch_next': 0.632, 'hop_own': 0.572, 'hop_next': 0.573}
+g_plant10_b8 2 {'touch_own': 0.972, 'touch_next': 0.653, 'hop_own': 0.717, 'hop_next': 0.572}
+g_plant10_b8 3 {'touch_own': 0.969, 'touch_next': 0.644, 'hop_own': 0.739, 'hop_next': 0.576}
+g_plant10_b8 4 {'touch_own': 0.945, 'touch_next': 0.626, 'hop_own': 0.756, 'hop_next': 0.557}
+g_plant10_b8 5 {'touch_own': 0.924, 'touch_next': 0.588, 'hop_own': 0.78, 'hop_next': 0.54}
+g_plant10_b8 6 {'touch_own': 0.873, 'touch_next': 0.546, 'hop_own': 0.807, 'hop_next': 0.527}
+g_plant10_b8 7 {'touch_own': 0.81, 'touch_next': 0.53, 'hop_own': 0.845, 'hop_next': 0.519}
+g_plant10_b8 8 {'touch_own': 0.793, 'touch_next': 0.524, 'hop_own': 0.834, 'hop_next': 0.51}

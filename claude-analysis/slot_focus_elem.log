@@ -1,0 +1,33 @@
+elem slot accuracy 0.999875 70s
+  attention to touch_slot       uniform 0.110  mean over heads by layer [0.173 0.153 0.177 0.258 0.2  ]  best head [0.284 0.202 0.276 0.601 0.312]
+  attention to hop_letters      uniform 0.110  mean over heads by layer [0.135 0.128 0.145 0.306 0.288]  best head [0.195 0.16  0.206 0.833 0.784]
+  attention to touch_answer     uniform 0.110  mean over heads by layer [0.114 0.113 0.106 0.157 0.19 ]  best head [0.141 0.125 0.134 0.249 0.306]
+  attention to first_hop        uniform 0.008  mean over heads by layer [0.026 0.021 0.048 0.074 0.004]  best head [0.051 0.039 0.093 0.286 0.007]
+  attention to last_hop         uniform 0.008  mean over heads by layer [0.007 0.008 0.007 0.006 0.016]  best head [0.01  0.011 0.01  0.01  0.023]
+  attention to earlier_outputs  uniform 0.057  mean over heads by layer [0.174 0.216 0.364 0.186 0.075]  best head [0.421 0.446 0.554 0.594 0.143]
+  probes layer 0: touch AUC 0.500  hop AUC 0.503  own answer 0.148  71s
+  probes layer 1: touch AUC 0.794  hop AUC 0.586  own answer 0.257  72s
+  probes layer 2: touch AUC 0.727  hop AUC 0.581  own answer 0.316  73s
+  probes layer 3: touch AUC 0.678  hop AUC 0.568  own answer 0.331  74s
+  probes layer 4: touch AUC 0.621  hop AUC 0.573  own answer 0.353  74s
+  probes layer 5: touch AUC 0.560  hop AUC 0.560  own answer 0.996  75s
+  layer 0 answers: own 0.148 (2+ hops 0.148)  fed 1.000 (2+ hops 1.000)  earlier 0.135 (2+ hops 0.135)  later 0.133 (2+ hops 0.133)
+  layer 1 answers: own 0.257 (2+ hops 0.257)  fed 1.000 (2+ hops 1.000)  earlier 0.335 (2+ hops 0.335)  later 0.145 (2+ hops 0.145)
+  layer 2 answers: own 0.316 (2+ hops 0.316)  fed 1.000 (2+ hops 1.000)  earlier 0.443 (2+ hops 0.443)  later 0.146 (2+ hops 0.146)
+  layer 3 answers: own 0.331 (2+ hops 0.331)  fed 1.000 (2+ hops 1.000)  earlier 0.501 (2+ hops 0.501)  later 0.146 (2+ hops 0.146)
+  layer 4 answers: own 0.352 (2+ hops 0.352)  fed 0.999 (2+ hops 0.999)  earlier 0.424 (2+ hops 0.424)  later 0.148 (2+ hops 0.148)
+  layer 5 answers: own 0.996 (2+ hops 0.996)  fed 0.996 (2+ hops 0.996)  earlier 0.297 (2+ hops 0.297)  later 0.190 (2+ hops 0.190)
+/home/claude/permutations-redux/claude-analysis/slot_focus.py:200: RuntimeWarning: Mean of empty slice
+  base = dict(identity_by_hops={nm: float((P[te] == np.arange(G))[hb == h].mean()) for h, nm in ((0, "hops0"), (1, "hops1"), (2, "hops2+"))})
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/claude/permutations-redux/claude-analysis/slot_focus.py:213: RuntimeWarning: Mean of empty slice
+  base["linear_from_word_by_hops"] = {nm: float((pw == P[te])[hb == h].mean()) for h, nm in ((0, "hops0"), (1, "hops1"), (2, "hops2+"))}
+  baselines {'identity_by_hops': {'hops0': nan, 'hops1': nan, 'hops2+': 0.13984375}, 'linear_from_word_by_hops': {'hops0': nan, 'hops1': nan, 'hops2+': 0.114375}, 'linear_from_word_all': 0.114375, 'hop_share': {'hops0': 0.0, 'hops1': 0.0, 'hops2+': 1.0}}
+  swap at 0: later 0.909 new / 0.017 own; earlier 0.973 / 0.006  129s
+  swap at 1: later 0.570 new / 0.230 own; earlier 0.657 / 0.179  180s
+  swap at 2: later 0.073 new / 0.851 own; earlier 0.062 / 0.889  233s
+  swap at 3: later 0.000 new / 0.999 own; earlier 0.005 / 0.991  286s
+  swap at 4: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  338s
+  swap at 5: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  391s
+done 391s

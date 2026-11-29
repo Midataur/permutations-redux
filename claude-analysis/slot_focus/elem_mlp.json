@@ -1,0 +1,66 @@
+{
+ "layer 2, d=0": {
+  "acc_2plus_hops": 0.30703125,
+  "acc_all": 0.30703125
+ },
+ "layer 2, d=1": {
+  "acc_2plus_hops": 0.21783333333333332,
+  "acc_all": 0.21783333333333332
+ },
+ "layer 2, d=3": {
+  "acc_2plus_hops": 0.14653846153846153,
+  "acc_all": 0.14653846153846153
+ },
+ "layer 2, d=8": {
+  "acc_2plus_hops": 0.1178125,
+  "acc_all": 0.1178125
+ },
+ "layer 3, d=0": {
+  "acc_2plus_hops": 0.3209375,
+  "acc_all": 0.3209375
+ },
+ "layer 3, d=1": {
+  "acc_2plus_hops": 0.22633333333333333,
+  "acc_all": 0.22633333333333333
+ },
+ "layer 3, d=3": {
+  "acc_2plus_hops": 0.1398076923076923,
+  "acc_all": 0.1398076923076923
+ },
+ "layer 3, d=8": {
+  "acc_2plus_hops": 0.1246875,
+  "acc_all": 0.1246875
+ },
+ "layer 4, d=0": {
+  "acc_2plus_hops": 0.36734375,
+  "acc_all": 0.36734375
+ },
+ "layer 4, d=1": {
+  "acc_2plus_hops": 0.235,
+  "acc_all": 0.235
+ },
+ "layer 4, d=3": {
+  "acc_2plus_hops": 0.1580769230769231,
+  "acc_all": 0.1580769230769231
+ },
+ "layer 4, d=8": {
+  "acc_2plus_hops": 0.1140625,
+  "acc_all": 0.1140625
+ },
+ "layer 5, d=0": {
+  "acc_2plus_hops": 0.999375,
+  "acc_all": 0.999375
+ },
+ "layer 5, d=1": {
+  "acc_2plus_hops": 0.37033333333333335,
+  "acc_all": 0.37033333333333335
+ },
+ "layer 5, d=3": {
+  "acc_2plus_hops": 0.19442307692307692,
+  "acc_all": 0.19442307692307692
+ },
+ "layer 5, d=8": {
+  "acc_2plus_hops": 0.128125,
+  "acc_all": 0.128125
+ }
+}

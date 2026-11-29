@@ -36,7 +36,7 @@
 \usepackage[headsepline,footsepline=false,plainheadsepline=false]{scrlayer-scrpage}
 \clearpairofpagestyles
 \ihead{\sffamily\small Two trained models and a training experiment}
-\ohead{\sffamily\small Version 16 \textperiodcentered{} 28 November 2026}
+\ohead{\sffamily\small Version 17 \textperiodcentered{} 28 November 2026}
 \cfoot*{\sffamily\small\pagemark}
 
 \setkomafont{disposition}{\sffamily\bfseries\color{accent}}
@@ -86,12 +86,12 @@
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt}
 
 \usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true,
-  pdftitle={Tests on two trained models, and a training experiment on four more: torn-bigger-13 and elem-partitioned-long-boosted-1},pdfsubject={Version 16}]{hyperref}
+  pdftitle={Tests on two trained models, and a training experiment on four more: torn-bigger-13 and elem-partitioned-long-boosted-1},pdfsubject={Version 17}]{hyperref}
 
 \begin{document}
 
 \begin{flushleft}
-{\sffamily\bfseries\color{accent}\small\MakeUppercase{Version 16}\hspace{0.7em}\textcolor{rulegray}{\textperiodcentered}\hspace{0.7em}\textcolor{rulegray}{28 November 2026}\par}
+{\sffamily\bfseries\color{accent}\small\MakeUppercase{Version 17}\hspace{0.7em}\textcolor{rulegray}{\textperiodcentered}\hspace{0.7em}\textcolor{rulegray}{28 November 2026}\par}
 \vspace{8pt}
 {\sffamily\bfseries\fontsize{24}{28}\selectfont Tests on two trained models,\par}
 \vspace{0pt}
@@ -146,7 +146,8 @@ file and the real test file. Code, raw results and the figures are in this folde
   (\S\,\ref{sec:3.23}), and the full wandb history (\S\,\ref{sec:3.24}).
 \item Version 15: probes between the three general models (\S\,\ref{sec:3.25}), and the decompilation of the two
   that generalise further (\S\,\ref{sec:3.26}).
-\item Version 16 (this one): a coverage scaling law for $S_n\to S_N$ (\S\,\ref{sec:3.27}).
+\item Version 16: a coverage scaling law for $S_n\to S_N$ (\S\,\ref{sec:3.27}).
+\item Version 17 (this one): whether an output position focuses on its own slot’s chain (\S\,\ref{sec:3.28}).
 \end{enumerate}
 
 \lead{Who wrote which version.} This report was written by Claude, an AI model made by Anthropic, at your
@@ -155,15 +156,16 @@ switch happened on 27 November between 08:20 (version 9) and 09:16 (Test 16), as
 repository’s commit records shows. Version 10 re-examined the earlier conclusions at your request
 (\S\,\ref{sec:5} item 13).
 
-\lead{What is new in this version (version 16).} The markers \textbf{\tagnew{}} and \textbf{\tagupd{}} show only
-what changed since version 15. Text without a marker is unchanged from version 15. Each new version clears the
+\lead{What is new in this version (version 17).} The markers \textbf{\tagnew{}} and \textbf{\tagupd{}} show only
+what changed since version 16. Text without a marker is unchanged from version 16. Each new version clears the
 previous version’s markers.
 
 \begin{itemize}
-\item \lead{\S\,\ref{sec:3.27} \tagnew{}:} your question: the exact coverage count of \S\,\ref{sec:3.19} for any
-  $S_n\to S_N$, and the scaling law it gives. The training group needed depends on $N$ only through the test
-  words’ hop density $2m/N$; the training set needed grows like $N/n$.
-\item \lead{\S\,\ref{sec:1} \tagupd{}:} new item 39.
+\item \lead{\S\,\ref{sec:3.28} \tagnew{}:} your three questions on the “focus on the current chain” picture, for
+  all five models: where an output position attends, what it gathers, whether it knows other slots’ answers, and
+  what happens when its slot is swapped. The slot is chosen in the first blocks that attend to its letters and
+  is final after them; no model computes the answer of a slot it is not predicting.
+\item \lead{\S\,\ref{sec:1} \tagupd{}:} new item 40.
 \item \lead{\S\,\ref{sec:7} \tagupd{}:} the new scripts.
 \end{itemize}
 \end{frontbox}
@@ -478,14 +480,23 @@ previous version’s markers.
   Unpruned, \code{g\_\allowbreak{}m10} matches as well as \code{torn-\allowbreak{}bigger-\allowbreak{}13}
   (0.957), while \code{g\_\allowbreak{}plant10} reaches only 0.884: its LayerNorm already does work a linear one
   cannot.
-\item \lead{\tagnew{} Coverage gives a scaling law in which the size of the target group drops out
-  (\S\,\ref{sec:3.27}).} Training words on $S_n$, relabelled, cover test words on $S_N$ of $m$ letters up to a
-  mass $\varepsilon$ iff $n\ge n^*(\lambda,\varepsilon)$, where $\lambda=2m/N$ is the expected number of hops
-  per test slot; as $N\to\infty$ the uncovered mass is $P(\text{Poisson}(\lambda)\ge n)$. For words of $N$
-  letters ($\lambda\approx2$) $n^*$ is 7, 10 and 13 for $\varepsilon=10^{-2}$, $10^{-4}$ and $10^{-6}$, for
-  every $N$; with a fixed word length larger groups are easier. The rate at which covered chains occur falls
-  like $n/N$, so the training set needed grows linearly in $N/n$. This is a law for coverage, which the models
-  are known both to exceed and, without locality, to fall short of.
+\item \lead{Coverage gives a scaling law in which the size of the target group drops out (\S\,\ref{sec:3.27}).}
+  Training words on $S_n$, relabelled, cover test words on $S_N$ of $m$ letters up to a mass $\varepsilon$ iff
+  $n\ge n^*(\lambda,\varepsilon)$, where $\lambda=2m/N$ is the expected number of hops per test slot; as
+  $N\to\infty$ the uncovered mass is $P(\text{Poisson}(\lambda)\ge n)$. For words of $N$ letters
+  ($\lambda\approx2$) $n^*$ is 7, 10 and 13 for $\varepsilon=10^{-2}$, $10^{-4}$ and $10^{-6}$, for every $N$;
+  with a fixed word length larger groups are easier. The rate at which covered chains occur falls like $n/N$, so
+  the training set needed grows linearly in $N/n$. This is a law for coverage, which the models are known both
+  to exceed and, without locality, to fall short of.
+\item \lead{\tagnew{} Each output position computes its own slot’s chain and nothing else (\S\,\ref{sec:3.28}).}
+  In all five models, the output position of slot $k$ attends sharply to the letters that touch point $k$ from
+  the first block that does so (block 2 in \code{torn-\allowbreak{}bigger-\allowbreak{}13}, 12 times uniform on
+  the first hop letter; block 1 already in \code{g\_\allowbreak{}m10} and \code{g\_\allowbreak{}plant10}; block
+  3 in the eight-block model). It then holds its own slot’s letters and chain, but not the next slot’s. Swapping
+  its position embedding for another slot’s, at the input or before that block, makes the model give the other
+  slot’s answer (83–95\%); after that block it changes nothing. No model knows the answer of a slot it is not
+  predicting, even one decided by a single letter, beyond what the answers already in the input imply. This
+  holds also under an MLP probe that reads the own answer one layer before the end.
 \end{enumerate}
 
 % ====================================================================================================
@@ -3612,7 +3623,7 @@ could be slightly higher.
 \end{limbox}
 
 \subsection{A coverage scaling law: which \texorpdfstring{$S_n$}{S_n} covers which \texorpdfstring{$S_N$}{S_N}
-(Test 23) \tagnew{}}\label{sec:3.27}
+(Test 23)}\label{sec:3.27}
 \lead{Why.} Your question: \S\,\ref{sec:3.19} counts coverage exactly for $S_{10}\to S_{25}$; does the count
 give a law for which small groups should generalise to which large ones?
 
@@ -3718,6 +3729,182 @@ size of the target group.
 \begin{limbox}{Limits}
 Test and training letters uniform over tokens, as in the paper; the large-$N$ forms are approximations, and the
 table and figure use the exact chain.
+\end{limbox}
+
+\subsection{Does an output position focus on its own slot’s chain? (Test 24) \tagnew{}}\label{sec:3.28}
+\lead{Why.} Your three questions about the “focus on the current chain” picture: (1) at what layer the network
+knows which slot it is predicting, and whether it attends to that slot’s letters in the first layer; (2) whether
+it knows the answers of slots it is not predicting; (3) whether it can be made to predict another slot’s answer.
+
+\lead{Setup} (\code{slot\_\allowbreak{}focus.\allowbreak{}py}; all five models:
+\code{torn-\allowbreak{}bigger-\allowbreak{}13}, \code{g\_\allowbreak{}m10}, \code{g\_\allowbreak{}plant10},
+\code{g\_\allowbreak{}plant10\_\allowbreak{}b8} and the elementary model). General models: 3,000 natural
+$S_{25}$ words; elementary model: the first 2,000 words of its test file. All models are right on 99.96–100\% of
+slots. Slot $k$ is predicted at the START position ($k=0$) or at the position fed $p_{k-1}$. The pointer reads
+the word right to left, so the \textbf{first hop} of slot $k$’s chain is the rightmost letter that touches point
+$k$.
+
+\lead{Slot $k$ itself is trivially decodable from layer 0,} because the position embedding is in the residual
+stream. So I asked three sharper questions: where the output position looks, what it has gathered, and when a
+change of slot stops mattering.
+
+\lead{1a. Attention.} The best head’s attention from the output position of slot $k$ to the letters that touch
+point $k$, and to its first hop letter (uniform attention: 0.052 and 0.024 for the general models, 0.110 and
+0.008 for the elementary model):
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}p{2.4cm}
+>{\raggedleft\arraybackslash}p{2.6cm} >{\raggedleft\arraybackslash}p{2.4cm}
+>{\raggedleft\arraybackslash}p{2.6cm}@{}}
+\toprule
+\hdr{model} & \hdr{touching letters, block 1} & \hdr{best block} & \hdr{first hop letter, block 1} & \hdr{best block} \\
+\midrule
+\code{torn-\allowbreak{}bigger-\allowbreak{}13} & 0.05 & 0.33 (block 2) & 0.03 & 0.30 (block 3) \\
+\code{g\_\allowbreak{}m10} & 0.15 & 0.41 (block 2) & 0.10 & 0.38 (block 2) \\
+\code{g\_\allowbreak{}plant10} & 0.13 & 0.38 (blocks 2, 4) & 0.09 & 0.35 (block 4) \\
+\code{g\_\allowbreak{}plant10\_\allowbreak{}b8} & 0.06 & 0.44 (block 6) & 0.03 & 0.42 (block 6) \\
+elementary & 0.28 & 0.60 (block 4) & 0.05 & 0.29 (block 4) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \lead{Your guess is close, one block late for some models.}
+  \code{torn-\allowbreak{}bigger-\allowbreak{}13} does not single out the slot’s letters in block 1 (0.05,
+  uniform 0.052); it does from block 2 (0.33, with 0.28 on the first hop letter alone, 12 times uniform).
+  \code{g\_\allowbreak{}m10} and \code{g\_\allowbreak{}plant10} start in block 1 (2.5–3 times uniform) and peak
+  in block 2. The eight-block model starts in block 3 (0.32).
+\item \lead{The elementary model attends to its chain late and very sharply.} One head of block 4 puts 0.83 of
+  its attention on the hop letters of the slot’s chain (uniform 0.11), and one of block 5 puts 0.78 there.
+\item In every model, block 1 puts much of its attention on the earlier output positions (0.36–0.48 summed over
+  heads, uniform 0.29; elementary 0.17, uniform 0.06).
+\end{itemize}
+
+\lead{1b. What the output position has gathered.} At the output position of slot $k$, I trained per-slot linear
+probes for which letters touch $k$, and which are hops of $k$’s chain (pooled AUC; 0.5 is chance). The control
+is the same probes for slot $k+1$: if the position held only a summary of the word, both would be decoded
+equally well (\code{slot\_\allowbreak{}focus\_\allowbreak{}ctrl.\allowbreak{}py}).
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}p{3.2cm}
+>{\raggedleft\arraybackslash}p{2.4cm} >{\raggedleft\arraybackslash}p{3.4cm}@{}}
+\toprule
+\hdr{model} & \hdr{touch $k$ / touch $k+1$, layer 1} & \hdr{layer 2} & \hdr{hops of $k$ / of $k+1$, last layer} \\
+\midrule
+\code{torn-\allowbreak{}bigger-\allowbreak{}13} & 0.84 / 0.65 & 0.91 / 0.65 & 0.79 / 0.51 \\
+\code{g\_\allowbreak{}m10} & 0.90 / 0.65 & 0.90 / 0.62 & 0.80 / 0.51 \\
+\code{g\_\allowbreak{}plant10} & 0.90 / 0.64 & 0.91 / 0.61 & 0.82 / 0.52 \\
+\code{g\_\allowbreak{}plant10\_\allowbreak{}b8} & 0.63 / 0.63 & 0.97 / 0.65 & 0.83 / 0.51 \\
+elementary & 0.79 / 0.74 & 0.73 / 0.68 & 0.56 / 0.51 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \lead{From the first block that attends to the slot’s letters, the output position holds its own slot’s
+  letters}, and far less about the next slot’s (whose letters are partly present through a summary of the word,
+  0.6–0.65). In the eight-block model, nothing slot-specific is gathered in block 1 (0.63 for both), and it
+  appears after block 2.
+\item \lead{The chain itself becomes readable layer by layer} (hop letters of $k$: AUC 0.65–0.69 at layer 1 in
+  the five-block general models, 0.79–0.83 at the last layer), while the next slot’s chain stays near chance
+  (0.51–0.52).
+\item In the elementary model the control is weaker by construction: slots $k$ and $k+1$ share the letter
+  $s_{k+1}$, which touches both.
+\end{itemize}
+
+\lead{2. Other slots’ answers.} At the output position of slot $k$, I probed for $p_j$ for every $j$, on chains
+of 2 or more hops (for fixed points, a probe that guesses the identity is right without knowing anything). I
+used linear probes per slot pair, and, as a stronger check, an MLP probe (one hidden layer of 512, pooled over
+$k$; \code{slot\_\allowbreak{}focus\_\allowbreak{}mlp.\allowbreak{}py}). The baseline is what the position may
+know without following another chain: the answers already fed in exclude their values (elimination chance), and
+in the elementary model neighbouring entries are correlated. So I also trained the same MLP on $k$, $p_k$ and
+$p_0,\dots,p_{k-1}$ alone
+(\code{slot\_\allowbreak{}focus\_\allowbreak{}answer\_\allowbreak{}baseline.\allowbreak{}py}).
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedleft\arraybackslash}p{2.3cm}
+>{\raggedleft\arraybackslash}p{2.2cm} >{\raggedleft\arraybackslash}p{2.0cm}
+>{\raggedleft\arraybackslash}p{2.0cm} >{\raggedleft\arraybackslash}p{2.2cm}@{}}
+\toprule
+\hdr{model} & \hdr{own answer, MLP probe, second-to-last layer} & \hdr{later slots ($j>k$), linear, every layer} & \hdr{elimination chance, later slots} & \hdr{slot $k+1$, MLP, last layer} & \hdr{from own and earlier answers only} \\
+\midrule
+\code{torn-\allowbreak{}bigger-\allowbreak{}13} & 0.88 (linear 0.36) & 0.06–0.07 & 0.071 & 0.146 & 0.167 \\
+\code{g\_\allowbreak{}plant10} & 0.79 (linear 0.72) & 0.06–0.07 & 0.071 & 0.190 & 0.167 \\
+elementary & 0.37 (linear 0.35) & 0.15–0.19 & 0.105 & 0.370 & 0.355 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The linear results for \code{g\_\allowbreak{}m10} and \code{g\_\allowbreak{}plant10\_\allowbreak{}b8} are the
+same as for \code{torn-\allowbreak{}bigger-\allowbreak{}13} (later slots 0.05–0.07 at every layer).
+
+\begin{itemize}
+\item \lead{No model knows the answer of a slot it is not predicting,} beyond what follows from its own answer
+  and the answers already in the input. That holds even for \textbf{single-hop} later slots, which one letter
+  decides: the linear probe gets 0.04–0.06 of them at every layer, while its own single-hop answer is readable
+  at 0.4–0.9 from layer 2 or 3 (layer 5 or 6 in the eight-block model).
+\item \lead{The MLP probe confirms it,} and it is not too weak to see an answer: it reads the own answer at 0.88
+  one layer before the end in \code{torn-\allowbreak{}bigger-\allowbreak{}13}, where the linear probe reads
+  0.36. For later slots it stays at the baseline: 0.12, 0.09 and 0.07 for $d=1,3,8$ in
+  \code{torn-\allowbreak{}bigger-\allowbreak{}13}, against elimination chance 0.117, 0.090 and 0.065.
+\item \lead{The elementary model’s apparent knowledge of the next slot is its own answer.} It decodes $p_{k+1}$
+  at 0.37 at the last layer, but $p_k$ and the earlier answers alone predict it at 0.355.
+\item \lead{Earlier answers ($j<k-1$, already in the input) are copied in and then dropped.} They are linearly
+  readable at 0.32–0.50 in the middle layers, in line with block 1’s attention to the earlier output positions,
+  and fall to 0.15–0.30 by the last layer. They are probably used to rule out answers already taken.
+\end{itemize}
+
+\lead{3. Causal: swapping the slot.} At the output position of slot $k$, I replaced the position embedding of
+$k$ by that of another slot $k'$, for this query position only. The swap was made either at the input, or added
+to the residual stream before block $\ell$ (the position embedding is additive there). The table gives the share
+of 1,500 swaps (to a later slot $k'>k$) after which the model predicts $p_{k'}$:
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} *{5}{r}@{}}
+\toprule
+\hdr{model} & \hdr{at the input} & \hdr{before block 2} & \hdr{before block 3} & \hdr{before block 4} & \hdr{later} \\
+\midrule
+\code{torn-\allowbreak{}bigger-\allowbreak{}13} & 0.95 & 0.88 & 0.01 & 0 & 0 \\
+\code{g\_\allowbreak{}m10} & 0.85 & 0.65 & 0.01 & 0.01 & 0 \\
+\code{g\_\allowbreak{}plant10} & 0.83 & 0.72 & 0.02 & 0 & 0 \\
+\code{g\_\allowbreak{}plant10\_\allowbreak{}b8} & 0.94 & 0.87 & 0.57 & 0.17 & 0 \\
+elementary & 0.91 & 0.57 & 0.07 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Swaps to an earlier slot give the same (0.94–0.99 at the input). After a swap at the input, the model gives its
+original answer in only 1–4\% of cases.
+
+\begin{figure}[htbp]\centering\includegraphics[width=1.00\linewidth]{fig_slot_focus.png}\caption{Left: attention from the output position to the letters touching its slot (best head, relative to uniform), by block. Middle: linear probes for the own answer (solid) and the answers of later slots (dotted), chains of 2 or more hops. Right: share of slot swaps after which the model predicts the new slot’s answer, by the block before which the swap is added.}\end{figure}
+
+\begin{findbox}{What it shows}
+\begin{itemize}
+\item \lead{The choice of slot is made in the first one or two blocks that attend to the slot’s letters, and is
+  final after them.} Up to that point, changing the slot’s position embedding makes all five models compute the
+  other slot’s answer, 83–95\% of the time at the input. After that point it changes nothing. The point is where
+  the attention to the slot’s letters begins: block 2 in the five-block models (after block 2 the slot is
+  fixed), block 3 in the eight-block model (fixed after block 3; 0.57 before block 3, 0.17 before block 4).
+\item \lead{Each output position computes only its own slot’s chain.} It gathers its own slot’s letters, then
+  its chain, and its own answer becomes readable in the last one or two layers. No other slot’s answer is
+  computed there, not even a one-letter one. That is the “focus on the current chain” picture in its strong
+  form. The output positions do not share a computation of the whole permutation; each recomputes its own chain
+  from the letters.
+\item \lead{The only cross-slot information used is the answers already given,} copied in early (block 1 attends
+  to the earlier outputs) and plausibly used to exclude values already taken.
+\item \lead{The eight-block model uses its extra depth by starting later, not by reading more.} It gathers the
+  slot in block 3 and resolves the answer in blocks 7–8. The elementary model follows its chain with a sharply
+  focused head in block 4.
+\end{itemize}
+\end{findbox}
+
+\begin{limbox}{Limits}
+\begin{itemize}
+\item The probes are linear except for the MLP check on three models.
+\item The swap moves only the position embedding, not the fed token ($p_{k-1}$ stays). The remaining 5–17\% of
+  swaps at the input that do not follow the new slot may use the fed token or the earlier answers.
+\item Words are natural words only, not planted long chains.
+\end{itemize}
 \end{limbox}
 
 % ====================================================================================================
@@ -4383,7 +4570,8 @@ in a clone of \code{Midataur/\allowbreak{}permutations} for \code{train\_\allowb
 \code{wandb-\allowbreak{}history/\allowbreak{}summarise\_\allowbreak{}runs.\allowbreak{}py}, \code{plateau\_\allowbreak{}escape.\allowbreak{}py}, \code{lr\_\allowbreak{}replay.\allowbreak{}py} & the full wandb export (\S\,\ref{sec:3.24}); \code{runs\_\allowbreak{}summary.\allowbreak{}csv}, \code{plateau\_\allowbreak{}escape.\allowbreak{}json}, \code{lr\_\allowbreak{}replay.\allowbreak{}json} \\
 \code{cross\_\allowbreak{}probe\_\allowbreak{}general.\allowbreak{}py N [GROUP]} (GROUP: \code{letters} or \code{outputs}), \code{make\_\allowbreak{}cross\_\allowbreak{}probe\_\allowbreak{}general\_\allowbreak{}figure.\allowbreak{}py} & probes between the three general models (\S\,\ref{sec:3.25}; 1,500 words, about 40 minutes per group; the letters needed more than the memory I had with both groups at once); \code{cross\_\allowbreak{}probe\_\allowbreak{}general.\allowbreak{}json}, \code{fig\_\allowbreak{}cross\_\allowbreak{}probe\_\allowbreak{}general.\allowbreak{}png} \\
 \code{decompile/\allowbreak{}sweep\_\allowbreak{}*.\allowbreak{}sh}, \code{decompile/\allowbreak{}make\_\allowbreak{}decompile\_\allowbreak{}general\_\allowbreak{}figure.\allowbreak{}py} & the pruning runs of \S\,\ref{sec:3.26} (\code{prune\_\allowbreak{}stage1.\allowbreak{}py} on \code{g\_\allowbreak{}m10} and \code{g\_\allowbreak{}plant10}; at $\lambda=0$ the gates are held open and the fit runs a fixed number of steps); \code{fig\_\allowbreak{}decompile\_\allowbreak{}general.\allowbreak{}png} \\
-\code{scaling\_\allowbreak{}law.\allowbreak{}py}, \code{make\_\allowbreak{}scaling\_\allowbreak{}figure.\allowbreak{}py} & the exact coverage count for any $n$, $N$ and word lengths, $n^*$ and the ratio $R$ (\S\,\ref{sec:3.27}; seconds); \code{scaling\_\allowbreak{}law.\allowbreak{}json}, \code{fig\_\allowbreak{}scaling\_\allowbreak{}law.\allowbreak{}png} \textbf{\tagnew{}} \\
+\code{scaling\_\allowbreak{}law.\allowbreak{}py}, \code{make\_\allowbreak{}scaling\_\allowbreak{}figure.\allowbreak{}py} & the exact coverage count for any $n$, $N$ and word lengths, $n^*$ and the ratio $R$ (\S\,\ref{sec:3.27}; seconds); \code{scaling\_\allowbreak{}law.\allowbreak{}json}, \code{fig\_\allowbreak{}scaling\_\allowbreak{}law.\allowbreak{}png} \\
+\code{slot\_\allowbreak{}focus.\allowbreak{}py MODEL [N]} (MODEL: \code{general}, \code{elem}, \code{g\_\allowbreak{}m10}, \code{g\_\allowbreak{}plant10}, \code{g\_\allowbreak{}plant10\_\allowbreak{}b8}), \code{slot\_\allowbreak{}focus\_\allowbreak{}ctrl.\allowbreak{}py}, \code{slot\_\allowbreak{}focus\_\allowbreak{}mlp.\allowbreak{}py}, \code{slot\_\allowbreak{}focus\_\allowbreak{}answer\_\allowbreak{}baseline.\allowbreak{}py}, \code{slot\_\allowbreak{}focus\_\allowbreak{}common.\allowbreak{}py}, \code{make\_\allowbreak{}slot\_\allowbreak{}focus\_\allowbreak{}figure.\allowbreak{}py} & attention, probes and slot swaps at the output positions (\S\,\ref{sec:3.28}; 3–7 minutes per model; the MLP probes about 15 minutes per model); \code{slot\_\allowbreak{}focus/\allowbreak{}*.\allowbreak{}json}, \code{fig\_\allowbreak{}slot\_\allowbreak{}focus.\allowbreak{}png} \textbf{\tagnew{}} \\
 \end{longtable}}
 
 {\raggedright The data of \S\,\ref{sec:3.21} are in \code{Midataur/\allowbreak{}permutations} at commit

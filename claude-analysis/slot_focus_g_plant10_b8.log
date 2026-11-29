@@ -1,0 +1,36 @@
+g_plant10_b8 slot accuracy 0.9999466666666667 76s
+  attention to touch_slot       uniform 0.052  mean over heads by layer [0.046 0.059 0.118 0.066 0.112 0.125 0.115 0.083]  best head [0.057 0.117 0.317 0.116 0.233 0.44  0.263 0.18 ]
+  attention to hop_letters      uniform 0.052  mean over heads by layer [0.049 0.055 0.103 0.072 0.099 0.142 0.181 0.119]  best head [0.057 0.092 0.248 0.139 0.193 0.461 0.35  0.357]
+  attention to touch_answer     uniform 0.052  mean over heads by layer [0.052 0.048 0.06  0.05  0.061 0.08  0.11  0.088]  best head [0.057 0.052 0.102 0.06  0.092 0.194 0.194 0.189]
+  attention to first_hop        uniform 0.024  mean over heads by layer [0.022 0.033 0.083 0.044 0.076 0.106 0.094 0.051]  best head [0.033 0.081 0.235 0.1   0.166 0.415 0.246 0.15 ]
+  attention to last_hop         uniform 0.024  mean over heads by layer [0.023 0.021 0.032 0.023 0.035 0.05  0.074 0.053]  best head [0.025 0.024 0.071 0.033 0.063 0.165 0.147 0.156]
+  attention to earlier_outputs  uniform 0.289  mean over heads by layer [0.357 0.4   0.374 0.426 0.438 0.37  0.258 0.234]  best head [0.431 0.467 0.485 0.48  0.646 0.536 0.615 0.338]
+  probes layer 0: touch AUC 0.500  hop AUC 0.500  own answer 0.149  78s
+  probes layer 1: touch AUC 0.625  hop AUC 0.572  own answer 0.191  79s
+  probes layer 2: touch AUC 0.972  hop AUC 0.717  own answer 0.219  81s
+  probes layer 3: touch AUC 0.969  hop AUC 0.739  own answer 0.268  84s
+  probes layer 4: touch AUC 0.945  hop AUC 0.756  own answer 0.280  85s
+  probes layer 5: touch AUC 0.924  hop AUC 0.780  own answer 0.353  87s
+  probes layer 6: touch AUC 0.873  hop AUC 0.807  own answer 0.519  89s
+  probes layer 7: touch AUC 0.810  hop AUC 0.845  own answer 0.930  90s
+  probes layer 8: touch AUC 0.793  hop AUC 0.834  own answer 1.000  92s
+  layer 0 answers: own 0.149 (2+ hops 0.041)  fed 1.000 (2+ hops 1.000)  earlier 0.145 (2+ hops 0.039)  later 0.153 (2+ hops 0.044)
+  layer 1 answers: own 0.191 (2+ hops 0.075)  fed 1.000 (2+ hops 1.000)  earlier 0.278 (2+ hops 0.177)  later 0.173 (2+ hops 0.052)
+  layer 2 answers: own 0.219 (2+ hops 0.104)  fed 1.000 (2+ hops 1.000)  earlier 0.424 (2+ hops 0.347)  later 0.179 (2+ hops 0.059)
+  layer 3 answers: own 0.268 (2+ hops 0.110)  fed 1.000 (2+ hops 1.000)  earlier 0.447 (2+ hops 0.379)  later 0.177 (2+ hops 0.060)
+  layer 4 answers: own 0.280 (2+ hops 0.125)  fed 1.000 (2+ hops 1.000)  earlier 0.340 (2+ hops 0.262)  later 0.172 (2+ hops 0.063)
+  layer 5 answers: own 0.353 (2+ hops 0.122)  fed 1.000 (2+ hops 1.000)  earlier 0.275 (2+ hops 0.191)  later 0.171 (2+ hops 0.065)
+  layer 6 answers: own 0.519 (2+ hops 0.202)  fed 1.000 (2+ hops 1.000)  earlier 0.209 (2+ hops 0.125)  later 0.156 (2+ hops 0.068)
+  layer 7 answers: own 0.930 (2+ hops 0.881)  fed 1.000 (2+ hops 1.000)  earlier 0.191 (2+ hops 0.103)  later 0.170 (2+ hops 0.071)
+  layer 8 answers: own 1.000 (2+ hops 1.000)  fed 0.987 (2+ hops 0.986)  earlier 0.169 (2+ hops 0.070)  later 0.170 (2+ hops 0.061)
+  baselines {'identity_by_hops': {'hops0': 1.0, 'hops1': 0.0, 'hops2+': 0.03985341273476867}, 'linear_from_word_by_hops': {'hops0': 0.8116302186878728, 'hops1': 0.017152255639097745, 'hops2+': 0.039967934035730644}, 'linear_from_word_all': 0.137, 'hop_share': {'hops0': 0.13413333333333333, 'hops1': 0.28373333333333334, 'hops2+': 0.5821333333333333}}
+  swap at 0: later 0.943 new / 0.017 own; earlier 0.977 / 0.004  130s
+  swap at 1: later 0.867 new / 0.037 own; earlier 0.943 / 0.012  165s
+  swap at 2: later 0.571 new / 0.253 own; earlier 0.519 / 0.263  199s
+  swap at 3: later 0.173 new / 0.645 own; earlier 0.155 / 0.715  235s
+  swap at 4: later 0.000 new / 0.999 own; earlier 0.000 / 0.999  269s
+  swap at 5: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  305s
+  swap at 6: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  342s
+  swap at 7: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  380s
+  swap at 8: later 0.000 new / 1.000 own; earlier 0.000 / 1.000  417s
+done 417s

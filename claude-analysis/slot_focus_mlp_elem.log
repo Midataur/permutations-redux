@@ -1,0 +1,16 @@
+elem 2 0 {'acc_2plus_hops': 0.30703125, 'acc_all': 0.30703125}
+elem 2 1 {'acc_2plus_hops': 0.21783333333333332, 'acc_all': 0.21783333333333332}
+elem 2 3 {'acc_2plus_hops': 0.14653846153846153, 'acc_all': 0.14653846153846153}
+elem 2 8 {'acc_2plus_hops': 0.1178125, 'acc_all': 0.1178125}
+elem 3 0 {'acc_2plus_hops': 0.3209375, 'acc_all': 0.3209375}
+elem 3 1 {'acc_2plus_hops': 0.22633333333333333, 'acc_all': 0.22633333333333333}
+elem 3 3 {'acc_2plus_hops': 0.1398076923076923, 'acc_all': 0.1398076923076923}
+elem 3 8 {'acc_2plus_hops': 0.1246875, 'acc_all': 0.1246875}
+elem 4 0 {'acc_2plus_hops': 0.36734375, 'acc_all': 0.36734375}
+elem 4 1 {'acc_2plus_hops': 0.235, 'acc_all': 0.235}
+elem 4 3 {'acc_2plus_hops': 0.1580769230769231, 'acc_all': 0.1580769230769231}
+elem 4 8 {'acc_2plus_hops': 0.1140625, 'acc_all': 0.1140625}
+elem 5 0 {'acc_2plus_hops': 0.999375, 'acc_all': 0.999375}
+elem 5 1 {'acc_2plus_hops': 0.37033333333333335, 'acc_all': 0.37033333333333335}
+elem 5 3 {'acc_2plus_hops': 0.19442307692307692, 'acc_all': 0.19442307692307692}
+elem 5 8 {'acc_2plus_hops': 0.128125, 'acc_all': 0.128125}

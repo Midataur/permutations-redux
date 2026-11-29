@@ -1,0 +1,6 @@
+general 0 {'touch_own': 0.5, 'touch_next': 0.504, 'hop_own': 0.5, 'hop_next': 0.502}
+general 1 {'touch_own': 0.838, 'touch_next': 0.654, 'hop_own': 0.654, 'hop_next': 0.586}
+general 2 {'touch_own': 0.908, 'touch_next': 0.645, 'hop_own': 0.73, 'hop_next': 0.568}
+general 3 {'touch_own': 0.856, 'touch_next': 0.597, 'hop_own': 0.768, 'hop_next': 0.548}
+general 4 {'touch_own': 0.801, 'touch_next': 0.549, 'hop_own': 0.803, 'hop_next': 0.529}
+general 5 {'touch_own': 0.786, 'touch_next': 0.533, 'hop_own': 0.794, 'hop_next': 0.514}

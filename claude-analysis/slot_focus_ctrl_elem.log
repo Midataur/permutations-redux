@@ -1,0 +1,6 @@
+elem 0 {'touch_own': 0.5, 'touch_next': 0.5, 'hop_own': 0.503, 'hop_next': 0.504}
+elem 1 {'touch_own': 0.794, 'touch_next': 0.736, 'hop_own': 0.586, 'hop_next': 0.575}
+elem 2 {'touch_own': 0.727, 'touch_next': 0.677, 'hop_own': 0.581, 'hop_next': 0.568}
+elem 3 {'touch_own': 0.678, 'touch_next': 0.638, 'hop_own': 0.568, 'hop_next': 0.545}
+elem 4 {'touch_own': 0.621, 'touch_next': 0.59, 'hop_own': 0.573, 'hop_next': 0.53}
+elem 5 {'touch_own': 0.56, 'touch_next': 0.529, 'hop_own': 0.56, 'hop_next': 0.514}

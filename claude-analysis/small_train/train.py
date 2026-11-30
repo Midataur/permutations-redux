@@ -29,7 +29,9 @@ ap.add_argument("--curriculum", type=int, default=0)
 ap.add_argument("--easy_only", type=int, default=0)
 ap.add_argument("--grow", type=int, default=0)
 ap.add_argument("--paced", type=float, default=0)
-ap.add_argument("--mix", type=float, default=0)   # after the curriculum: this share of each batch stays curriculum words with k ~ U{1..25}   # paced curriculum: raise kmax by one when moved slots of k = kmax words are >= PACED right (checked every eval)   # growing curriculum: k ~ U{1..kmax}, kmax rising from 1 to 25 over GROW steps, then the original words   # diagnostic: train only on words with k ~ U{1..K} real letters
+ap.add_argument("--mix", type=float, default=0)
+ap.add_argument("--mix_until", type=int, default=10**12)   # stop mixing curriculum words at this step
+ap.add_argument("--lr_steps", default="")   # e.g. "70000:3e-4,90000:1e-4": learning rate from that step on   # after the curriculum: this share of each batch stays curriculum words with k ~ U{1..25}   # paced curriculum: raise kmax by one when moved slots of k = kmax words are >= PACED right (checked every eval)   # growing curriculum: k ~ U{1..kmax}, kmax rising from 1 to 25 over GROW steps, then the original words   # diagnostic: train only on words with k ~ U{1..K} real letters
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--resume", default=None)
 args = ap.parse_args()
 torch.set_num_threads(args.threads); torch.manual_seed(args.seed)
@@ -134,6 +136,10 @@ budget = args.minutes * 60
 while time.time() - t0 < budget and words < args.max_words:
     frac = min(1.0, (time.time() - t0) / budget)
     lr = args.lr * min(1.0, (step + 1) / args.warmup)
+    for item in filter(None, args.lr_steps.split(",")):
+        s_, v_ = item.split(":")
+        if step >= int(s_):
+            lr = float(v_)
     if args.schedule == "cosine":
         lr *= 0.5 * (1 + math.cos(math.pi * frac))
     for g in opt.param_groups:
@@ -143,7 +149,7 @@ while time.time() - t0 < budget and words < args.max_words:
         W = easy_words(rng, args.batch)
     elif args.paced and kmax < NL:
         W = easy_words(rng, args.batch, kmax=kmax)
-    elif args.mix and (args.paced or step >= args.grow):
+    elif args.mix and (args.paced or step >= args.grow) and step < args.mix_until:
         W = train_words(rng, args.batch); e = rng.random(args.batch) < args.mix
         W[e] = easy_words(rng, int(e.sum()), kmax=NL)
     elif args.grow and step < args.grow:

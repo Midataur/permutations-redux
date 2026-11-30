@@ -1,0 +1,33 @@
+q1_d128L5: 1.16M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:172: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step} words {words/1e6:.2f}M {(time.time()-t0)/60:.1f}min loss {float(loss):.4f} val(train dist) {va:.4f} test slot {sa:.4f} word {wa:.4f}", flush=True)
+step 45000 words 2.88M 2.5min loss 0.0901 val(train dist) 0.9672 test slot 0.9648 word 0.4585
+step 46000 words 2.94M 5.1min loss 0.0653 val(train dist) 0.9708 test slot 0.9687 word 0.4760
+step 47000 words 3.01M 7.5min loss 0.0728 val(train dist) 0.9704 test slot 0.9691 word 0.4990
+step 48000 words 3.07M 10.1min loss 0.0765 val(train dist) 0.9734 test slot 0.9697 word 0.4995
+step 49000 words 3.14M 12.7min loss 0.0511 val(train dist) 0.9748 test slot 0.9717 word 0.5150
+step 50000 words 3.20M 15.3min loss 0.0621 val(train dist) 0.9746 test slot 0.9681 word 0.4780
+step 51000 words 3.26M 17.9min loss 0.0609 val(train dist) 0.9762 test slot 0.9688 word 0.4980
+step 52000 words 3.33M 20.5min loss 0.0501 val(train dist) 0.9763 test slot 0.9685 word 0.4900
+step 53000 words 3.39M 23.2min loss 0.0452 val(train dist) 0.9813 test slot 0.9779 word 0.6015
+step 54000 words 3.46M 25.8min loss 0.0424 val(train dist) 0.9819 test slot 0.9780 word 0.6075
+step 55000 words 3.52M 28.3min loss 0.0473 val(train dist) 0.9827 test slot 0.9756 word 0.5785
+step 56000 words 3.58M 30.9min loss 0.0372 val(train dist) 0.9833 test slot 0.9778 word 0.5960
+step 57000 words 3.65M 33.6min loss 0.0434 val(train dist) 0.9835 test slot 0.9788 word 0.6180
+step 58000 words 3.71M 36.1min loss 0.0348 val(train dist) 0.9838 test slot 0.9780 word 0.6030
+step 59000 words 3.78M 38.6min loss 0.0322 val(train dist) 0.9836 test slot 0.9787 word 0.6175
+step 60000 words 3.84M 41.1min loss 0.0535 val(train dist) 0.9841 test slot 0.9793 word 0.6215
+step 61000 words 3.90M 43.6min loss 0.0301 val(train dist) 0.9860 test slot 0.9803 word 0.6410
+step 62000 words 3.97M 46.1min loss 0.0336 val(train dist) 0.9865 test slot 0.9796 word 0.6250
+step 63000 words 4.03M 48.8min loss 0.0408 val(train dist) 0.9864 test slot 0.9809 word 0.6410
+step 64000 words 4.10M 51.3min loss 0.0274 val(train dist) 0.9868 test slot 0.9810 word 0.6435
+step 65000 words 4.16M 53.8min loss 0.0366 val(train dist) 0.9867 test slot 0.9826 word 0.6680
+step 66000 words 4.22M 56.3min loss 0.0405 val(train dist) 0.9869 test slot 0.9818 word 0.6570
+step 67000 words 4.29M 58.9min loss 0.0355 val(train dist) 0.9871 test slot 0.9813 word 0.6475
+step 68000 words 4.35M 61.5min loss 0.0297 val(train dist) 0.9870 test slot 0.9819 word 0.6600
+step 69000 words 4.42M 64.1min loss 0.0236 val(train dist) 0.9869 test slot 0.9811 word 0.6430
+step 70000 words 4.48M 66.7min loss 0.0296 val(train dist) 0.9872 test slot 0.9799 word 0.6335
+step 71000 words 4.54M 69.3min loss 0.0314 val(train dist) 0.9873 test slot 0.9810 word 0.6500
+step 72000 words 4.61M 72.0min loss 0.0267 val(train dist) 0.9874 test slot 0.9807 word 0.6410
+step 73000 words 4.67M 74.7min loss 0.0305 val(train dist) 0.9876 test slot 0.9810 word 0.6450

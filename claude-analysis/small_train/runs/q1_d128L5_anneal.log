@@ -1,0 +1,13 @@
+q1_d128L5: 1.16M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:172: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step} words {words/1e6:.2f}M {(time.time()-t0)/60:.1f}min loss {float(loss):.4f} val(train dist) {va:.4f} test slot {sa:.4f} word {wa:.4f}", flush=True)
+step 97000 words 6.21M 2.8min loss 0.0228 val(train dist) 0.9903 test slot 0.9792 word 0.6165
+step 98000 words 6.27M 5.7min loss 0.0197 val(train dist) 0.9902 test slot 0.9811 word 0.6440
+step 99000 words 6.34M 8.2min loss 0.0321 val(train dist) 0.9909 test slot 0.9805 word 0.6455
+step 100000 words 6.40M 10.8min loss 0.0266 val(train dist) 0.9908 test slot 0.9827 word 0.6695
+step 101000 words 6.46M 13.4min loss 0.0204 val(train dist) 0.9921 test slot 0.9830 word 0.6695
+step 102000 words 6.53M 15.9min loss 0.0252 val(train dist) 0.9922 test slot 0.9837 word 0.6875
+step 103000 words 6.59M 18.3min loss 0.0171 val(train dist) 0.9925 test slot 0.9841 word 0.6895
+step 104000 words 6.66M 20.7min loss 0.0189 val(train dist) 0.9927 test slot 0.9847 word 0.6940
+final {'step': 104063, 'words': 6660032, 'minutes': 20.83242316643397, 'slot_acc': 0.98471999168396, 'word_acc': 0.6965000033378601}

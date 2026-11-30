@@ -1,0 +1,55 @@
+{
+ "kinds": {
+  "unrelated to the chain": 486,
+  "start or earlier point on the chain": 316,
+  "word read left to right (wrong direction)": 41,
+  "one letter taken out of order": 174,
+  "a point sharing a letter with the chain": 40
+ },
+ "by_last_hop_position": {
+  "0-4": {
+   "n": 164693,
+   "error_pct": 0.24834085237381065
+  },
+  "5-9": {
+   "n": 110477,
+   "error_pct": 0.3629714782262371
+  },
+  "10-14": {
+   "n": 74161,
+   "error_pct": 0.24810884427124766
+  },
+  "15-19": {
+   "n": 49534,
+   "error_pct": 0.07873379900674285
+  },
+  "20-24": {
+   "n": 33493,
+   "error_pct": 0.07165676409996119
+  }
+ },
+ "hops1_by_last_hop_position": {
+  "0-4": 0.554,
+  "5-9": 0.58,
+  "10-14": 0.216,
+  "15-19": 0.025,
+  "20-24": 0.057
+ },
+ "hops2_by_last_hop_position": {
+  "0-4": 0.27,
+  "5-9": 0.375,
+  "10-14": 0.28,
+  "15-19": 0.092,
+  "20-24": 0.123
+ },
+ "hops3_by_last_hop_position": {
+  "0-4": 0.163,
+  "5-9": 0.187,
+  "10-14": 0.229,
+  "15-19": 0.187
+ },
+ "train_share_hops1_leftmost_in_0_9": 0.40094711917916337,
+ "test_share_hops1_leftmost_in_0_9": 0.3999234650490391,
+ "train_share_hops2_leftmost_in_0_9": 0.6525046932121332,
+ "test_share_hops2_leftmost_in_0_9": 0.6486323311101168
+}

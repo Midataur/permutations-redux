@@ -1,7 +1,7 @@
 # Small models trained on CPU (30 November 2026)
 
 Aim: a setup that matches `torn-bigger-13` and is small enough to train in Claude's sandbox (2 CPU cores, no GPU, 7 GB memory).
-**Not reached:** the best model gets 76% of words right, against `torn-bigger-13`'s 100%.
+**Not reached, but close:** the second attempt (`small2-d128`) gets 94.9% of 20,000 fresh words right and 95.7% of the real test file free-running, against `torn-bigger-13`'s 100%. The first attempt reached 76%.
 
 ## Weights (`weights/`)
 
@@ -12,13 +12,32 @@ Both models use the parameter names of `scaling-generator/transformer.py`:
 
 | model | parameters | width | fresh $S_{25}$ words (20,000), teacher-forced | test file, free-running (`force_valid`) | test file slots | training words seen |
 |---|---|---|---|---|---|---|
-| `small-d64` (best) | 0.34M | 64 | 75.8% (slots 98.87%) | 78.0% | 98.93% | 8.4M |
+| `small2-d128` (second attempt, best) | 1.2M | 128 | 94.9% (slots 99.79%) | 95.7% | 99.81% | 7.9M |
+| `small-d64` | 0.34M | 64 | 75.8% (slots 98.87%) | 78.0% | 98.93% | 8.4M |
 | `small-d128` | 1.2M | 128 | 67.8% (slots 98.36%) | 70.2% | 98.41% | 6.7M |
 | `torn-bigger-13` | 9.9M | 402 | 100% (20,000 of 20,000) | 100% | 100% | 1.3 billion presented (8M distinct) |
 
 The test file is the real 2,000-word `torn_bigger` test file.
 
-## Recipe (`small-d64`)
+## Recipe of the second attempt (`small2-d128`, `train2.py`, about 5.5 hours on 2 CPU cores)
+
+**Model:** 5 blocks, width 128, 4 heads, the repo's architecture; AdamW, weight decay 0.05, 500 warm-up steps.
+
+**Schedule, all automatic:**
+- **Steps 0–20,000:** the growing curriculum (below), batch 64, learning rate $10^{-3}$.
+- **After step 20,000:** the share of curriculum words falls linearly from 0.5 to 0. It ended at step 36,000; the run was resumed once to bring that forward from step 50,000, because at batch 256 a step holds 4 times as many words.
+- **Batch:** raised from 64 to 256 once training-distribution accuracy (4,000 words) reached 0.9. That happened at step 29,000 (1.86M words), and test word accuracy went from 26% to 55% within 64,000 words.
+- **Learning rate:** divided by $\sqrt{10}$ whenever training-distribution accuracy had not improved by 0.0005 for 8 evaluations (8 × 64,000 words), never before the curriculum words are gone. It went $10^{-3}$ → $3.2\times10^{-4}$ (5.4M words; words right 72% → 87%) → $10^{-4}$ (6.1M) → $3.2\times10^{-5}$ (6.7M) → $10^{-5}$ (7.2M), then stopped at 8.1M words.
+- **Checkpoint:** the best one by word accuracy on 2,000 fresh selection words, which are independent of the final test sets (step 52,750, 7.9M words).
+
+**Remaining errors:** 1,013 of 20,000 words. One-hop slots now fail most (0.34%), then two-hop slots (0.24%); chains of 3 or more hops fail 0.03–0.2% of the time. Slots around 20 are the worst (0.44%).
+
+**What the second attempt changed, and what it shows:**
+- **The larger batch after the escape mattered most.** At batch 64 gradient noise was the limit.
+- **Lowering the learning rate on a plateau, and only after the curriculum, avoided the first attempt's mistake.**
+- **Width 128 learned faster per word than width 64.**
+
+## Recipe of the first attempt (`small-d64`)
 
 **Model and optimiser:**
 - 5 blocks, width 64, 4 heads, no dropout, the repo's architecture (including attention scaled by `n_embed**-0.5`).
@@ -46,7 +65,8 @@ The path was reached by forking from checkpoints (runs `p4`, `p4b`, `p4e`, `p4f`
 
 ## Files
 
-- `train.py`: training, with the curriculum options `--grow`, `--paced`, `--mix`, `--mix_until`, `--lr_steps`, `--resume`.
+- `train2.py`: the second attempt's automatic schedule.
+- `train.py`: training (first attempt), with the curriculum options `--grow`, `--paced`, `--mix`, `--mix_until`, `--lr_steps`, `--resume`.
 - `eval_final.py`: the comparison with `torn-bigger-13`.
 - `export_weights.py`: the conversion to the repo's parameter names.
 - `probe_ckpt.py`, `err_by_hops.py`: diagnostics.

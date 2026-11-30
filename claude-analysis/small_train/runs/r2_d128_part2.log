@@ -1,0 +1,92 @@
+r2_d128: 1.16M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train2.py:157: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {S['step']} words {S['words']/1e6:.2f}M loss {float(loss):.4f} lr {S['lr']:.1e} batch {B} "
+step 31750 words 2.56M loss 0.0721 lr 1.0e-03 batch 256 val(train dist) 0.9708 test slot 0.9821 word 0.6495
+step 32000 words 2.62M loss 0.0771 lr 1.0e-03 batch 256 val(train dist) 0.9735 test slot 0.9811 word 0.6455
+step 32250 words 2.69M loss 0.0693 lr 1.0e-03 batch 256 val(train dist) 0.9758 test slot 0.9832 word 0.6675 (best)
+step 32500 words 2.75M loss 0.0719 lr 1.0e-03 batch 256 val(train dist) 0.9773 test slot 0.9790 word 0.6150
+step 32750 words 2.82M loss 0.0590 lr 1.0e-03 batch 256 val(train dist) 0.9789 test slot 0.9809 word 0.6370
+step 33000 words 2.88M loss 0.0603 lr 1.0e-03 batch 256 val(train dist) 0.9804 test slot 0.9822 word 0.6555
+step 33250 words 2.94M loss 0.0475 lr 1.0e-03 batch 256 val(train dist) 0.9816 test slot 0.9832 word 0.6690 (best)
+step 33500 words 3.01M loss 0.0500 lr 1.0e-03 batch 256 val(train dist) 0.9824 test slot 0.9825 word 0.6560
+step 33750 words 3.07M loss 0.0542 lr 1.0e-03 batch 256 val(train dist) 0.9835 test slot 0.9816 word 0.6490
+step 34000 words 3.14M loss 0.0438 lr 1.0e-03 batch 256 val(train dist) 0.9846 test slot 0.9815 word 0.6355
+step 34250 words 3.20M loss 0.0472 lr 1.0e-03 batch 256 val(train dist) 0.9860 test slot 0.9846 word 0.6820 (best)
+step 34500 words 3.26M loss 0.0345 lr 1.0e-03 batch 256 val(train dist) 0.9865 test slot 0.9844 word 0.6985 (best)
+step 34750 words 3.33M loss 0.0436 lr 1.0e-03 batch 256 val(train dist) 0.9872 test slot 0.9842 word 0.6875
+step 35000 words 3.39M loss 0.0406 lr 1.0e-03 batch 256 val(train dist) 0.9872 test slot 0.9830 word 0.6695
+step 35250 words 3.46M loss 0.0344 lr 1.0e-03 batch 256 val(train dist) 0.9877 test slot 0.9831 word 0.6680
+step 35500 words 3.52M loss 0.0379 lr 1.0e-03 batch 256 val(train dist) 0.9888 test slot 0.9857 word 0.6955
+step 35750 words 3.58M loss 0.0378 lr 1.0e-03 batch 256 val(train dist) 0.9883 test slot 0.9858 word 0.7040 (best)
+step 36000 words 3.65M loss 0.0345 lr 1.0e-03 batch 256 val(train dist) 0.9898 test slot 0.9831 word 0.6585
+step 36250 words 3.71M loss 0.0358 lr 1.0e-03 batch 256 val(train dist) 0.9897 test slot 0.9849 word 0.6965
+step 36500 words 3.78M loss 0.0349 lr 1.0e-03 batch 256 val(train dist) 0.9902 test slot 0.9858 word 0.7015
+step 36750 words 3.84M loss 0.0285 lr 1.0e-03 batch 256 val(train dist) 0.9908 test slot 0.9858 word 0.7040
+step 37000 words 3.90M loss 0.0289 lr 1.0e-03 batch 256 val(train dist) 0.9904 test slot 0.9856 word 0.7040
+step 37250 words 3.97M loss 0.0310 lr 1.0e-03 batch 256 val(train dist) 0.9904 test slot 0.9814 word 0.6320
+step 37500 words 4.03M loss 0.0262 lr 1.0e-03 batch 256 val(train dist) 0.9907 test slot 0.9831 word 0.6645
+step 37750 words 4.10M loss 0.0287 lr 1.0e-03 batch 256 val(train dist) 0.9904 test slot 0.9858 word 0.7075 (best)
+step 38000 words 4.16M loss 0.0260 lr 1.0e-03 batch 256 val(train dist) 0.9918 test slot 0.9874 word 0.7385 (best)
+step 38250 words 4.22M loss 0.0316 lr 1.0e-03 batch 256 val(train dist) 0.9909 test slot 0.9887 word 0.7605 (best)
+step 38500 words 4.29M loss 0.0313 lr 1.0e-03 batch 256 val(train dist) 0.9910 test slot 0.9849 word 0.6915
+step 38750 words 4.35M loss 0.0259 lr 1.0e-03 batch 256 val(train dist) 0.9918 test slot 0.9878 word 0.7495
+step 39000 words 4.42M loss 0.0337 lr 1.0e-03 batch 256 val(train dist) 0.9917 test slot 0.9886 word 0.7575
+step 39250 words 4.48M loss 0.0240 lr 1.0e-03 batch 256 val(train dist) 0.9926 test slot 0.9852 word 0.6965
+step 39500 words 4.54M loss 0.0249 lr 1.0e-03 batch 256 val(train dist) 0.9918 test slot 0.9833 word 0.6650
+step 39750 words 4.61M loss 0.0248 lr 1.0e-03 batch 256 val(train dist) 0.9908 test slot 0.9850 word 0.6870
+step 40000 words 4.67M loss 0.0225 lr 1.0e-03 batch 256 val(train dist) 0.9925 test slot 0.9872 word 0.7275
+step 40250 words 4.74M loss 0.0270 lr 1.0e-03 batch 256 val(train dist) 0.9924 test slot 0.9826 word 0.6595
+step 40500 words 4.80M loss 0.0214 lr 1.0e-03 batch 256 val(train dist) 0.9930 test slot 0.9876 word 0.7360
+step 40750 words 4.86M loss 0.0245 lr 1.0e-03 batch 256 val(train dist) 0.9928 test slot 0.9887 word 0.7555
+step 41000 words 4.93M loss 0.0169 lr 1.0e-03 batch 256 val(train dist) 0.9937 test slot 0.9879 word 0.7485
+step 41250 words 4.99M loss 0.0231 lr 1.0e-03 batch 256 val(train dist) 0.9929 test slot 0.9888 word 0.7640 (best)
+step 41500 words 5.06M loss 0.0212 lr 1.0e-03 batch 256 val(train dist) 0.9929 test slot 0.9833 word 0.6640
+step 41750 words 5.12M loss 0.0225 lr 1.0e-03 batch 256 val(train dist) 0.9927 test slot 0.9856 word 0.7060
+step 42000 words 5.18M loss 0.0172 lr 1.0e-03 batch 256 val(train dist) 0.9933 test slot 0.9843 word 0.6865
+step 42250 words 5.25M loss 0.0207 lr 1.0e-03 batch 256 val(train dist) 0.9928 test slot 0.9848 word 0.6970
+step 42500 words 5.31M loss 0.0282 lr 1.0e-03 batch 256 val(train dist) 0.9928 test slot 0.9853 word 0.6920
+step 42750 words 5.38M loss 0.0229 lr 1.0e-03 batch 256 val(train dist) 0.9926 test slot 0.9845 word 0.6855
+step 43000 words 5.44M loss 0.0228 lr 3.2e-04 batch 256 val(train dist) 0.9927 test slot 0.9864 word 0.7165 lr->3.2e-04
+step 43250 words 5.50M loss 0.0096 lr 3.2e-04 batch 256 val(train dist) 0.9970 test slot 0.9944 word 0.8685 (best)
+step 43500 words 5.57M loss 0.0071 lr 3.2e-04 batch 256 val(train dist) 0.9976 test slot 0.9943 word 0.8655
+step 43750 words 5.63M loss 0.0079 lr 3.2e-04 batch 256 val(train dist) 0.9975 test slot 0.9950 word 0.8820 (best)
+step 44000 words 5.70M loss 0.0048 lr 3.2e-04 batch 256 val(train dist) 0.9976 test slot 0.9952 word 0.8880 (best)
+step 44250 words 5.76M loss 0.0043 lr 3.2e-04 batch 256 val(train dist) 0.9975 test slot 0.9934 word 0.8575
+step 44500 words 5.82M loss 0.0075 lr 3.2e-04 batch 256 val(train dist) 0.9979 test slot 0.9951 word 0.8880
+step 44750 words 5.89M loss 0.0077 lr 3.2e-04 batch 256 val(train dist) 0.9974 test slot 0.9938 word 0.8580
+step 45000 words 5.95M loss 0.0098 lr 3.2e-04 batch 256 val(train dist) 0.9977 test slot 0.9938 word 0.8625
+step 45250 words 6.02M loss 0.0082 lr 3.2e-04 batch 256 val(train dist) 0.9977 test slot 0.9945 word 0.8735
+step 45500 words 6.08M loss 0.0091 lr 1.0e-04 batch 256 val(train dist) 0.9975 test slot 0.9949 word 0.8845 lr->1.0e-04
+step 45750 words 6.14M loss 0.0049 lr 1.0e-04 batch 256 val(train dist) 0.9985 test slot 0.9958 word 0.9030 (best)
+step 46000 words 6.21M loss 0.0048 lr 1.0e-04 batch 256 val(train dist) 0.9985 test slot 0.9963 word 0.9170 (best)
+step 46250 words 6.27M loss 0.0043 lr 1.0e-04 batch 256 val(train dist) 0.9987 test slot 0.9962 word 0.9125
+step 46500 words 6.34M loss 0.0039 lr 1.0e-04 batch 256 val(train dist) 0.9987 test slot 0.9964 word 0.9180 (best)
+step 46750 words 6.40M loss 0.0032 lr 1.0e-04 batch 256 val(train dist) 0.9985 test slot 0.9966 word 0.9205 (best)
+step 47000 words 6.46M loss 0.0034 lr 1.0e-04 batch 256 val(train dist) 0.9985 test slot 0.9969 word 0.9265 (best)
+step 47250 words 6.53M loss 0.0024 lr 1.0e-04 batch 256 val(train dist) 0.9987 test slot 0.9965 word 0.9185
+step 47500 words 6.59M loss 0.0055 lr 1.0e-04 batch 256 val(train dist) 0.9987 test slot 0.9965 word 0.9170
+step 47750 words 6.66M loss 0.0051 lr 3.2e-05 batch 256 val(train dist) 0.9988 test slot 0.9965 word 0.9195 lr->3.2e-05
+step 48000 words 6.72M loss 0.0018 lr 3.2e-05 batch 256 val(train dist) 0.9988 test slot 0.9970 word 0.9285 (best)
+step 48250 words 6.78M loss 0.0023 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9970 word 0.9280
+step 48500 words 6.85M loss 0.0024 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9973 word 0.9355 (best)
+step 48750 words 6.91M loss 0.0015 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9976 word 0.9430 (best)
+step 49000 words 6.98M loss 0.0017 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9975 word 0.9410
+step 49250 words 7.04M loss 0.0023 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9976 word 0.9430
+step 49500 words 7.10M loss 0.0020 lr 3.2e-05 batch 256 val(train dist) 0.9989 test slot 0.9977 word 0.9475 (best)
+step 49750 words 7.17M loss 0.0033 lr 1.0e-05 batch 256 val(train dist) 0.9988 test slot 0.9973 word 0.9370 lr->1.0e-05
+step 50000 words 7.23M loss 0.0023 lr 1.0e-05 batch 256 val(train dist) 0.9989 test slot 0.9977 word 0.9445
+step 50250 words 7.30M loss 0.0027 lr 1.0e-05 batch 256 val(train dist) 0.9989 test slot 0.9978 word 0.9475
+step 50500 words 7.36M loss 0.0036 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9978 word 0.9480 (best)
+step 50750 words 7.42M loss 0.0031 lr 1.0e-05 batch 256 val(train dist) 0.9989 test slot 0.9979 word 0.9490 (best)
+step 51000 words 7.49M loss 0.0021 lr 1.0e-05 batch 256 val(train dist) 0.9989 test slot 0.9977 word 0.9465
+step 51250 words 7.55M loss 0.0025 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9979 word 0.9520 (best)
+step 51500 words 7.62M loss 0.0021 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9978 word 0.9495
+step 51750 words 7.68M loss 0.0027 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9978 word 0.9480
+step 52000 words 7.74M loss 0.0029 lr 1.0e-05 batch 256 val(train dist) 0.9989 test slot 0.9980 word 0.9520
+step 52250 words 7.81M loss 0.0029 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9979 word 0.9530 (best)
+step 52500 words 7.87M loss 0.0027 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9978 word 0.9495
+step 52750 words 7.94M loss 0.0019 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9981 word 0.9555 (best)
+step 53000 words 8.00M loss 0.0023 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9979 word 0.9510
+step 53250 words 8.06M loss 0.0023 lr 1.0e-05 batch 256 val(train dist) 0.9990 test slot 0.9980 word 0.9535 stop (no improvement at the lowest learning rate)
+finished {'step': 53250, 'words': 8064000, 'lr': 9.999999999999997e-06, 'batch': 256, 'best_val': 0.998989999294281, 'since_best': 8, 'best_sel': 0.9555000066757202, 'done': True}

@@ -1,0 +1,11 @@
+p1_d128L5_lr1e-3_b64: 1.16M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log["curve"].append(dict(step=step, words=words, minutes=(time.time() - t0) / 60, loss=float(loss), lr=lr, slot_acc=sa, word_acc=wa))
+step 500 words 0.03M 5.0min loss 1.1430 slot 0.2670 word 0.0000
+step 1000 words 0.06M 8.6min loss 0.9618 slot 0.2671 word 0.0000
+step 1500 words 0.10M 10.9min loss 0.8223 slot 0.2694 word 0.0000
+step 2000 words 0.13M 13.2min loss 0.7057 slot 0.2698 word 0.0000
+step 2500 words 0.16M 15.5min loss 0.6894 slot 0.2713 word 0.0000
+step 3000 words 0.19M 17.8min loss 0.6486 slot 0.2722 word 0.0000
+step 3500 words 0.22M 20.1min loss 0.6404 slot 0.2728 word 0.0000

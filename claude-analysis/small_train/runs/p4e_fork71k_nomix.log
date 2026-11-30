@@ -1,0 +1,18 @@
+p4e_fork71k_nomix: 0.34M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:166: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step} words {words/1e6:.2f}M {(time.time()-t0)/60:.1f}min loss {float(loss):.4f} val(train dist) {va:.4f} test slot {sa:.4f} word {wa:.4f}", flush=True)
+step 72000 words 4.61M 2.2min loss 0.3105 val(train dist) 0.8817 test slot 0.8868 word 0.0660
+step 73000 words 4.67M 4.3min loss 0.3289 val(train dist) 0.8865 test slot 0.8560 word 0.0295
+step 74000 words 4.74M 6.4min loss 0.2977 val(train dist) 0.9007 test slot 0.8997 word 0.0945
+step 75000 words 4.80M 8.5min loss 0.2708 val(train dist) 0.9102 test slot 0.9021 word 0.1030
+step 76000 words 4.86M 10.7min loss 0.2088 val(train dist) 0.9202 test slot 0.8959 word 0.0780
+step 77000 words 4.93M 12.8min loss 0.2233 val(train dist) 0.9304 test slot 0.9197 word 0.1470
+step 78000 words 4.99M 14.9min loss 0.1804 val(train dist) 0.9340 test slot 0.9124 word 0.1255
+step 79000 words 5.06M 16.9min loss 0.1794 val(train dist) 0.9420 test slot 0.9059 word 0.0975
+step 80000 words 5.12M 18.9min loss 0.1790 val(train dist) 0.9501 test slot 0.9117 word 0.1250
+step 81000 words 5.18M 20.9min loss 0.1405 val(train dist) 0.9524 test slot 0.9055 word 0.0965
+step 82000 words 5.25M 23.0min loss 0.1353 val(train dist) 0.9599 test slot 0.9286 word 0.1870
+step 83000 words 5.31M 25.1min loss 0.1261 val(train dist) 0.9599 test slot 0.9360 word 0.2185
+step 84000 words 5.38M 27.3min loss 0.1202 val(train dist) 0.9633 test slot 0.9329 word 0.1990
+step 85000 words 5.44M 29.3min loss 0.1024 val(train dist) 0.9613 test slot 0.9293 word 0.1680

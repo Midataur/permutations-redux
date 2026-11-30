@@ -3,3 +3,6 @@ report.aux
 report.log
 report.out
 report.toc
+small_train/runs/*.pt
+!small_train/runs/p4b_d64L5_grow20k_mix50.pt
+!small_train/runs/p4e_fork71k_nomix.pt

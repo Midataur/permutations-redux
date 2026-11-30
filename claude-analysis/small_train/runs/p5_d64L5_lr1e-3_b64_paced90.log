@@ -1,0 +1,32 @@
+p5_d64L5_lr1e-3_b64_paced90: 0.34M parameters
+  kmax 1 (moved-slot accuracy at kmax 0.502)
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:162: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step} words {words/1e6:.2f}M {(time.time()-t0)/60:.1f}min loss {float(loss):.4f} val(train dist) {va:.4f} test slot {sa:.4f} word {wa:.4f}", flush=True)
+step 1000 words 0.06M 2.1min loss 0.1886 val(train dist) 0.6450 test slot 0.1731 word 0.0000
+  kmax 2 (moved-slot accuracy at kmax 0.538)
+step 2000 words 0.13M 4.3min loss 0.0049 val(train dist) 0.5477 test slot 0.1649 word 0.0000
+  kmax 2 (moved-slot accuracy at kmax 0.801)
+step 3000 words 0.19M 6.4min loss 0.0742 val(train dist) 0.5377 test slot 0.1676 word 0.0000
+  kmax 2 (moved-slot accuracy at kmax 0.859)
+step 4000 words 0.26M 8.7min loss 0.0435 val(train dist) 0.5616 test slot 0.1883 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.728)
+step 5000 words 0.32M 10.9min loss 0.0421 val(train dist) 0.5874 test slot 0.1986 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.789)
+step 6000 words 0.38M 13.1min loss 0.0609 val(train dist) 0.6074 test slot 0.2078 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.811)
+step 7000 words 0.45M 15.3min loss 0.0485 val(train dist) 0.5721 test slot 0.2069 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.813)
+step 8000 words 0.51M 17.4min loss 0.0650 val(train dist) 0.5612 test slot 0.2050 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.859)
+step 9000 words 0.58M 19.4min loss 0.0478 val(train dist) 0.6107 test slot 0.2237 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.854)
+step 10000 words 0.64M 21.4min loss 0.0437 val(train dist) 0.5746 test slot 0.2089 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.888)
+step 11000 words 0.70M 23.5min loss 0.0401 val(train dist) 0.5544 test slot 0.1946 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.886)
+step 12000 words 0.77M 25.5min loss 0.0313 val(train dist) 0.5707 test slot 0.2068 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.899)
+step 13000 words 0.83M 27.6min loss 0.0257 val(train dist) 0.6210 test slot 0.2245 word 0.0000
+  kmax 3 (moved-slot accuracy at kmax 0.899)
+step 14000 words 0.90M 29.6min loss 0.0295 val(train dist) 0.6414 test slot 0.2284 word 0.0000

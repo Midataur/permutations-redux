@@ -1,0 +1,35 @@
+p1_d64L4_lr1e-3_b64: 0.29M parameters
+/home/claude/permutations-redux/claude-analysis/small_train/train.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log["curve"].append(dict(step=step, words=words, minutes=(time.time() - t0) / 60, loss=float(loss), lr=lr, slot_acc=sa, word_acc=wa))
+step 1000 words 0.06M 3.7min loss 1.0478 slot 0.2666 word 0.0000
+step 2000 words 0.13M 7.3min loss 0.9390 slot 0.2671 word 0.0000
+step 3000 words 0.19M 9.1min loss 0.8206 slot 0.2671 word 0.0000
+step 4000 words 0.26M 10.8min loss 0.7351 slot 0.2683 word 0.0000
+step 5000 words 0.32M 12.5min loss 0.6872 slot 0.2697 word 0.0000
+step 6000 words 0.38M 14.3min loss 0.6590 slot 0.2713 word 0.0000
+step 7000 words 0.45M 16.0min loss 0.6584 slot 0.2701 word 0.0000
+step 8000 words 0.51M 17.8min loss 0.6335 slot 0.2697 word 0.0000
+step 9000 words 0.58M 19.5min loss 0.6431 slot 0.2705 word 0.0000
+step 10000 words 0.64M 21.3min loss 0.6256 slot 0.2709 word 0.0000
+step 11000 words 0.70M 23.0min loss 0.6268 slot 0.2752 word 0.0000
+step 12000 words 0.77M 24.8min loss 0.6301 slot 0.2752 word 0.0000
+step 13000 words 0.83M 26.5min loss 0.6138 slot 0.2741 word 0.0000
+step 14000 words 0.90M 28.4min loss 0.6173 slot 0.2746 word 0.0000
+step 15000 words 0.96M 30.2min loss 0.6155 slot 0.2779 word 0.0000
+step 16000 words 1.02M 32.0min loss 0.6108 slot 0.2753 word 0.0000
+step 17000 words 1.09M 33.9min loss 0.6056 slot 0.2789 word 0.0000
+step 18000 words 1.15M 35.8min loss 0.6168 slot 0.2755 word 0.0000
+step 19000 words 1.22M 37.5min loss 0.6078 slot 0.2756 word 0.0000
+step 20000 words 1.28M 39.4min loss 0.6037 slot 0.2801 word 0.0000
+step 21000 words 1.34M 41.2min loss 0.6073 slot 0.2783 word 0.0000
+step 22000 words 1.41M 43.2min loss 0.6062 slot 0.2784 word 0.0000
+step 23000 words 1.47M 45.0min loss 0.6061 slot 0.2754 word 0.0000
+step 24000 words 1.54M 46.8min loss 0.6133 slot 0.2777 word 0.0000
+step 25000 words 1.60M 48.8min loss 0.6171 slot 0.2786 word 0.0000
+step 26000 words 1.66M 50.8min loss 0.6102 slot 0.2777 word 0.0000
+step 27000 words 1.73M 52.7min loss 0.6132 slot 0.2770 word 0.0000
+step 28000 words 1.79M 54.6min loss 0.6155 slot 0.2790 word 0.0000
+step 29000 words 1.86M 56.4min loss 0.6045 slot 0.2779 word 0.0000
+step 30000 words 1.92M 59.2min loss 0.6009 slot 0.2748 word 0.0000
+final {'step': 30272, 'words': 1937408, 'minutes': 60.03722343842188, 'slot_acc': 0.27643999457359314, 'word_acc': 0.0}

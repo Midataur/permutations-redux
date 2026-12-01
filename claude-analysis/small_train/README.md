@@ -1,7 +1,7 @@
 # Small models trained on CPU (30 November 2026)
 
 Aim: a setup that matches `torn-bigger-13` and is small enough to train in Claude's sandbox (2 CPU cores, no GPU, 7 GB memory).
-**Not reached, but close:** the third attempt (`small3-d128`, a targeted fine-tune of the second) gets 95.9% of 20,000 fresh words right and 96.2% of the real test file free-running, against `torn-bigger-13`'s 100%. The second attempt reached 94.9%, the first 76%.
+**Not reached, but close:** editing the weights of the third attempt directly (`small3-d128-edited`) gives 97.65% of 20,000 fresh words right and 98.2% of the real test file free-running, against `torn-bigger-13`'s 100%. The third attempt alone reached 95.9%, the second 94.9%, the first 76%.
 
 ## Weights (`weights/`)
 
@@ -12,13 +12,43 @@ Both models use the parameter names of `scaling-generator/transformer.py`:
 
 | model | parameters | width | fresh $S_{25}$ words (20,000), teacher-forced | test file, free-running (`force_valid`) | test file slots | training words seen |
 |---|---|---|---|---|---|---|
-| `small3-d128` (third attempt, best) | 1.2M | 128 | 95.9% (slots 99.83%) | 96.2% | 99.84% | 7.9M + 2.1M fine-tuning |
+| `small3-d128-edited` (weight edits, best) | 1.2M | 128 | 97.65% (slots 99.90%) | 98.2% | 99.93% | no further training |
+| `small3-d128` (third attempt) | 1.2M | 128 | 95.9% (slots 99.83%) | 96.2% | 99.84% | 7.9M + 2.1M fine-tuning |
 | `small2-d128` (second attempt) | 1.2M | 128 | 94.9% (slots 99.79%) | 95.7% | 99.81% | 7.9M |
 | `small-d64` | 0.34M | 64 | 75.8% (slots 98.87%) | 78.0% | 98.93% | 8.4M |
 | `small-d128` | 1.2M | 128 | 67.8% (slots 98.36%) | 70.2% | 98.41% | 6.7M |
 | `torn-bigger-13` | 9.9M | 402 | 100% (20,000 of 20,000) | 100% | 100% | 1.3 billion presented (8M distinct) |
 
 The test file is the real 2,000-word `torn_bigger` test file.
+
+## Direct weight edits (`small3-d128-edited`, `surgery_*.py`, no gradient training)
+
+Every edit was chosen on 5,000 fresh tuning words (seed 2024) and confirmed on another 5,000 (seed 4048). The final 20,000 words (seed 777) and the test file were used only for the final evaluation.
+
+**Diagnosis** (`surgery_diag.py`, `surgery_diag2.py`): the model splits the word between heads.
+- Block 3 head 2 and block 4 head 3 find a one-hop slot's hop letter almost only when it is on the right (0.26–0.37 of their attention for positions 15–24, about 0.01 for 0–9).
+- Block 4 head 4 (0.13–0.31 for positions 0–14) and, more weakly, block 4 head 1 cover the left and middle.
+- Block 5 head 1 then reads the hop letter wherever it is (about 0.4).
+- On the rare wrong left-half slots, block 4 head 4 looks at the earlier outputs instead (0.51 of its attention, against 0.38) and misses the hop letter (0.001, against 0.17). Block 5 head 1 then spreads its attention thinly.
+
+**Edit 1, weight averaging** (`surgery_soup.py`): the uniform average of six checkpoints of one lineage:
+- the second attempt's best and last;
+- the third attempt's best and last;
+- the stronger fine-tune's best and last.
+
+Final words: 95.92% → 96.91%. Hand-picked subsets were no better on the tuning words, so the plain average was kept.
+
+**Edit 2, attention sharpness per head** (`surgery_heads.py`): a coordinate search over the 20 heads, scaling each head's attention logits by 0.7–1.6. A change was kept only if it gained at least 5 tuning words. Three changes were kept:
+- block 4 head 1 sharpened by 1.15 (the second left/middle reader);
+- block 5 head 2 sharpened by 1.15;
+- block 1 head 4 softened to 0.7.
+
+The scales are built into the query weights (`surgery_final.py`), so the result is an ordinary model. Check words: 96.48% → 97.06%. Final words: 96.91% → 97.65%.
+
+**Result:**
+- Wrong words fell from 816 to 470 of 20,000.
+- One-hop slots with the hop letter in positions 0–9: 0.35–0.40% → 0.17–0.18% wrong. In positions 15–24: 0.01–0.05%.
+- Error rates are now nearly flat in the number of hops (0.09–0.13% of slots for 1–5 hops).
 
 ## Third attempt: fine-tuning on the weakness (`small3-d128`, `train3.py`, about 1 hour)
 

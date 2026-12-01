@@ -1,7 +1,7 @@
 # Small models trained on CPU (30 November 2026)
 
 Aim: a setup that matches `torn-bigger-13` and is small enough to train in Claude's sandbox (2 CPU cores, no GPU, 7 GB memory).
-**Not reached, but close:** the second attempt (`small2-d128`) gets 94.9% of 20,000 fresh words right and 95.7% of the real test file free-running, against `torn-bigger-13`'s 100%. The first attempt reached 76%.
+**Not reached, but close:** the third attempt (`small3-d128`, a targeted fine-tune of the second) gets 95.9% of 20,000 fresh words right and 96.2% of the real test file free-running, against `torn-bigger-13`'s 100%. The second attempt reached 94.9%, the first 76%.
 
 ## Weights (`weights/`)
 
@@ -12,12 +12,26 @@ Both models use the parameter names of `scaling-generator/transformer.py`:
 
 | model | parameters | width | fresh $S_{25}$ words (20,000), teacher-forced | test file, free-running (`force_valid`) | test file slots | training words seen |
 |---|---|---|---|---|---|---|
-| `small2-d128` (second attempt, best) | 1.2M | 128 | 94.9% (slots 99.79%) | 95.7% | 99.81% | 7.9M |
+| `small3-d128` (third attempt, best) | 1.2M | 128 | 95.9% (slots 99.83%) | 96.2% | 99.84% | 7.9M + 2.1M fine-tuning |
+| `small2-d128` (second attempt) | 1.2M | 128 | 94.9% (slots 99.79%) | 95.7% | 99.81% | 7.9M |
 | `small-d64` | 0.34M | 64 | 75.8% (slots 98.87%) | 78.0% | 98.93% | 8.4M |
 | `small-d128` | 1.2M | 128 | 67.8% (slots 98.36%) | 70.2% | 98.41% | 6.7M |
 | `torn-bigger-13` | 9.9M | 402 | 100% (20,000 of 20,000) | 100% | 100% | 1.3 billion presented (8M distinct) |
 
 The test file is the real 2,000-word `torn_bigger` test file.
+
+## Third attempt: fine-tuning on the weakness (`small3-d128`, `train3.py`, about 1 hour)
+
+**The weakness:** `small2-d128`'s errors (`error_patterns.py`) concentrate on short chains whose letters sit in the left half of the word. A one-hop slot is wrong 0.55–0.58% of the time when its hop letter is in positions 0–9, against 0.03–0.06% in positions 15–24, although such slots are as common in training as in test. Most wrong answers are guesses among the values not yet used, the plateau strategy.
+
+**The fine-tune:**
+- Starting point: `small2-d128`, with a fresh AdamW state.
+- Data: half original words, half targeted words. Targeted words keep the 10-point support, have $k\sim U\{1..15\}$ real letters (the rest identity tokens), and place those letters with position weights falling linearly from 3 (left) to 1 (right). 42% of their moved slots are one-hop chains, against 3% in original words.
+- Learning rate: $3\times10^{-4}$ with the plateau decay of `train2.py`, batch 256. It stopped itself after 2.1M words.
+
+**Result:** wrong words 1,013 → 816 of 20,000; one-hop slots with the hop in positions 0–9: 0.55–0.58% → 0.35–0.40% wrong; positions 15–24 unchanged (0.04–0.05%). The left-half weakness shrank by about a third but did not go away.
+
+**A stronger variant made no further gain** (`r3b_d128`): 70% targeted words, position weights 5 → 1, and decay on the selection accuracy, starting from `small3-d128`. Its best checkpoint got 95.7% of the 20,000 words.
 
 ## Recipe of the second attempt (`small2-d128`, `train2.py`, about 5.5 hours on 2 CPU cores)
 
@@ -65,7 +79,9 @@ The path was reached by forking from checkpoints (runs `p4`, `p4b`, `p4e`, `p4f`
 
 ## Files
 
+- `train3.py`: the third attempt's targeted fine-tune.
 - `train2.py`: the second attempt's automatic schedule.
+- `error_patterns*.py`: the error analysis (`CKPT=... OUT=...` environment variables).
 - `train.py`: training (first attempt), with the curriculum options `--grow`, `--paced`, `--mix`, `--mix_until`, `--lr_steps`, `--resume`.
 - `eval_final.py`: the comparison with `torn-bigger-13`.
 - `export_weights.py`: the conversion to the repo's parameter names.

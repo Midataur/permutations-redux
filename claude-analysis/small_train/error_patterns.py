@@ -6,7 +6,7 @@ import sys, json, numpy as np, torch
 sys.argv = [sys.argv[0], "errp", "--minutes", "0", "--d", "128", "--layers", "5", "--heads", "4", "--threads", "2"]
 exec(open("train.py").read().split("log = dict(")[0])
 sys.path.insert(0, ".."); from permdata import trajectories, pointer_path
-ck = torch.load("runs/final2_d128.pt"); model.load_state_dict(ck["model"]); model.eval()
+import os; ck = torch.load(os.environ.get("CKPT", "runs/final2_d128.pt")); model.load_state_dict(ck["model"]); model.eval()
 NWd = 20000
 W = np.random.default_rng(777).integers(0, NT, (NWd, NL)); X, Y = batch_tokens(W); P = perms_of(W)
 with torch.no_grad():
@@ -107,6 +107,6 @@ print("wrong answer kinds", kinds, "| repeats an earlier answer:", int(used_also
 pt = np.array([r["p_true"] for r in rows])[err]
 res["p_true_on_wrong_slots_quartiles"] = np.percentile(pt, [25, 50, 75]).tolist()
 print("probability of the true answer on wrong slots, quartiles", np.round(res["p_true_on_wrong_slots_quartiles"], 3))
-json.dump(res, open("runs/error_patterns.json", "w"), indent=1)
+json.dump(res, open(os.environ.get("OUT", "runs/error_patterns.json"), "w"), indent=1)
 json.dump([dict(word=W[r["i"]].tolist(), slot=r["k"], true=int(P[r["i"], r["k"]]), predicted=int(pr[r["i"], r["k"]]),
-                path=pointer_path(W[r["i"]], r["k"])) for r in rows if not r["ok"]][:300], open("runs/error_examples.json", "w"))
+                path=pointer_path(W[r["i"]], r["k"])) for r in rows if not r["ok"]][:300], open(os.environ.get("OUT", "runs/error_patterns.json").replace("patterns", "examples"), "w"))

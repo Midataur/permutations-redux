@@ -1,12 +1,16 @@
 # Hand-off: continuing the investigation of "Learning the symmetric group: large from small"
 
-You are taking over an investigation started by Max Petschack (author of arXiv 2502.12717) with Claude, between 25 November and 1 December 2026. This file is your briefing. Read it, then read `claude-analysis/report.md` (version 17, the full record; the PDF is `claude-analysis/report-latex.pdf`). Section numbers below (§) refer to that report.
+Max Petschack (author of arXiv 2502.12717) began this investigation with Claude between 25 November and 1 December 2026. OpenAI Codex added the small-model comparison on 18 December 2026. Read this briefing, then `claude-analysis/report.md` (version 18). Section numbers below (§) refer to that Markdown report. The earlier `claude-analysis/report-latex.pdf` covers version 17.
+
+Check the [Claude and Codex coordination log](AGENT_LOG.md) for recent messages, runs in progress and open questions. Leave a dated update there when another agent needs to act.
 
 ## 1. The question
 
 The paper trains transformers on words in $S_{10}$ (relabelled into 10 of 25 points) and finds they generalise to $S_{25}$. The aim of this investigation is to explain *why*. The working idea is a **density argument**: the training distribution covers, densely enough, the local structures the test distribution needs. A second thread concerns the elementary-transposition model: the block structure in its position embeddings (Figure 5b), and why the earlier "naive window" training method failed.
 
-## 2. The repository (`Midataur/permutations-redux`, branch `main`)
+## 2. The repository
+
+The investigation lives in `Midataur/permutations-redux`. The Apple GPU experiment is in `claude-analysis/small_train/local_50m/`, with its inference weights in `claude-analysis/small_train/weights/small-50m-d128/`.
 
 **Original code and models:**
 - `scaling-generator/` holds the original training code (`transformer.py`, `training.py`, `dataloading.py`).
@@ -21,7 +25,7 @@ The paper trains transformers on words in $S_{10}$ (relabelled into 10 of 25 poi
 - `np_transformer.py`, `permdata.py`, `elem_tools.py`: a NumPy reimplementation of both models, plus helpers for words, permutations, pointer paths, hop counts and hop masks.
 - One script per test, with JSON or log outputs; §7 of the report lists every script and how to run it.
 - `coauthor-note/note.pdf`: a 15-page summary for co-authors, in the paper's style.
-- `small_train/`: small models trained on CPU (see §4.9 below). Its own `README.md` covers it.
+- `small_train/README.md` covers the original CPU runs. `small_train/local_50m/README.md` covers the 50M run and the planned 60M continuation (see §4.9 below and §3.29 of the report).
 
 **Other folders:**
 - `hpc-experiment/`: the Spartan training run of 26 November 2026, with four arms.
@@ -100,16 +104,13 @@ The report's §5 lists 14 corrections to earlier claims; check them before reusi
 - **The support size is 10, not 16.**
 - **`elem-wacky-1` did train:** it is a third naive-window model.
 
-### 4.9 Small models trained on CPU (`small_train/`, not in the report)
-- **No plain hyperparameter setting escaped the plateau** in a 2-core sandbox. The bottleneck is learning which points each of the 625 tokens touches.
-- **A growing curriculum fixes that.** Words start with 1 real letter, the rest identity tokens on the same 10 points, and the number of real letters rises to 25.
-- **Raising the batch from 64 to 256 after the escape mattered most.**
-- **The best result is `small3-d128-edited`** (1.2M parameters). It gets 97.65% of 20,000 fresh $S_{25}$ words and 98.2% of the real test file, against `torn-bigger-13`'s 100%. It was produced in three steps:
-  1. a second attempt (`train2.py`, automatic schedule): 94.9%;
-  2. a fine-tune on short, left-placed chains (`train3.py`): 95.9%;
-  3. direct weight edits, chosen on separate tuning words: an average of 6 checkpoints, plus 3 per-head attention scales.
-- **The remaining weakness:** short chains whose hop letters sit in the left half of the word. The heads covering the left half sometimes attend to earlier outputs instead.
-- **Weights** are in `small_train/weights/`, in the repo's parameter names.
+### 4.9 Small models on CPU and an Apple GPU (§3.29)
+
+- **Training bottleneck.** In the two-core sandbox, changing hyperparameters alone left the small models on a plateau as they learned which two points each of the 625 tokens touches. The curriculum began with one sampled letter and identity tokens on the same points. Increasing the batch from 64 to 256 after the plateau gave the largest improvement among the changes tried. On the remaining short chains with letters on the left, some heads attended to earlier outputs instead of those letters.
+- **CPU work, 30 November–1 December.** A growing curriculum helped the small models leave the plateau. At width 128 (five blocks, four heads, 1,163,008 parameters), the automatic schedule in `train2.py` reached 94.935% exact words on 20,000 fresh $S_{25}$ examples under teacher forcing. Fine-tuning on short, left-biased chains raised this to 95.92%. Averaging six checkpoints and calibrating three attention heads on separate words raised it to **97.65%**. The edited model, `small_train/weights/small3-d128-edited/`, got **98.2%** on the original 2,000 words with constrained greedy decoding. Short chains on the left remained a weakness.
+- **Apple GPU run, 18 December.** The same size model started from scratch with seed 42. It trained on 50 million fresh words, increasing the batch from 64 to 256 and using cosine decay to $10^{-5}$ after the curriculum. The fixed final checkpoint reached **87.485%** on 20,000 fresh words under teacher forcing and **88.7%** on the original file with constrained greedy decoding. The 88.85% in the last row of the learning curve is a separate 2,000-word monitor. No $S_{25}$ score affected checkpoint selection in this run.
+- **Comparison.** The original test file is shared. The fresh samples differ (seed 777 on CPU and 61321 on MPS). Seed, schedule, selection and calibration also differ, so this comparison cannot isolate the effect of more training words.
+- **Records and next run.** From `small_train/local_50m/`, see `50m-runs/d128-seed42/results.json`, `50m-runs/d128-seed42/learning_curve.csv` and `dashboard.html`. The proposed `bash run_60m.sh` continuation requires `words_50000000.pt` in the parent run directory. It keeps the optimiser state and trains for 10 million more words at $10^{-5}$ on the same data stream. There is no 60M result in version 18.
 
 ## 5. Open questions and suggested next steps
 

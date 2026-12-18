@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+.smoke-50m-*/
+.dashboard-data.*
+dashboard-data.js
+*.zip
+*.tmp
+.lock
+50m-runs/*/*.pt
+!50m-runs/d128-seed42/words_50000000.pt

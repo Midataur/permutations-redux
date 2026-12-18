@@ -1,0 +1,22 @@
+{
+  "fresh_S25": {
+    "n_words": 20000,
+    "loss": 0.01664990538597107,
+    "slot_accuracy": 0.99455,
+    "word_accuracy": 0.87485,
+    "word_errors": 2503,
+    "valid_word_accuracy": 0.88065,
+    "valid_word_errors": 2387
+  },
+  "original_S25": {
+    "n_words": 2000,
+    "loss": 0.014663450317382812,
+    "slot_accuracy": 0.99506,
+    "word_accuracy": 0.883,
+    "word_errors": 234,
+    "valid_word_accuracy": 0.887,
+    "valid_word_errors": 226,
+    "free_running_accuracy": 0.887,
+    "free_running_errors": 226
+  }
+}

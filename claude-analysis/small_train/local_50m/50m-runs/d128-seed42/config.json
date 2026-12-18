@@ -1,0 +1,32 @@
+{
+  "words": 50000000,
+  "milestones": [
+    5000000,
+    10000000,
+    20000000,
+    30000000,
+    40000000,
+    50000000
+  ],
+  "layers": 5,
+  "heads": 4,
+  "grow": 20000,
+  "mix_end": 36000,
+  "warmup": 500,
+  "start_lr": 0.001,
+  "end_lr": 1e-05,
+  "weight_decay": 0.05,
+  "batch": 64,
+  "big": 256,
+  "switch_at": 0.9,
+  "check_every": 64000,
+  "save_every": 256000,
+  "val_size": 4000,
+  "monitor_size": 2000,
+  "test_size": 20000,
+  "val_seed": 61319,
+  "monitor_seed": 61320,
+  "test_seed": 61321,
+  "seed": 42,
+  "width": 128
+}

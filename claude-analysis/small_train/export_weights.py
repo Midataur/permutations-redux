@@ -4,8 +4,10 @@ so it loads into the repo's Transformer (n_embed=d, n_head, n_blocks, MASKED_MOD
 and into np_transformer.NPTransformer.  Usage: python export_weights.py CKPT OUTDIR"""
 import sys, json, torch
 from safetensors.torch import save_file
-ck = torch.load(sys.argv[1]); out = sys.argv[2]; cfg = ck["config"]; sd = ck["model"]
-d, L, H = cfg["d"], cfg["layers"], cfg["heads"]; hs = d // H
+ck = torch.load(sys.argv[1], map_location="cpu", weights_only=True)
+out = sys.argv[2]; cfg = ck["config"]; sd = ck["model"]
+state = ck if "curve" in ck else ck["state"]
+d, L, H = cfg.get("d", cfg.get("width")), cfg["layers"], cfg["heads"]; hs = d // H
 T = 50; m = torch.zeros(T, T); m[:25, :25] = 1; m[25:, :25] = 1; m[25:, 25:] = torch.tril(torch.ones(25, 25))
 o = {"token_embedding_table.weight": sd["tok.weight"], "position_embedding.weight": sd["pos.weight"], "lm_head.weight": sd["head.weight"],
      f"blocks.{L}.weight": sd["lnf.weight"], f"blocks.{L}.bias": sd["lnf.bias"]}
@@ -23,6 +25,6 @@ for i in range(L):
 import os; os.makedirs(out, exist_ok=True)
 save_file({k: v.float().clone().contiguous() for k, v in o.items()}, f"{out}/model.safetensors")
 json.dump(dict(n_embed=d, n_head=H, n_blocks=L, vocab_size=652, context_length=50, max_group_size=25, input_length=25,
-               masked_model=True, legacy_architecture=False, dropout=0.0, train_steps=ck["step"], train_words=ck["words"],
-               training=cfg, curve=ck["curve"]), open(f"{out}/config.json", "w"), indent=1)
+               masked_model=True, legacy_architecture=False, dropout=0.0, train_steps=state["step"], train_words=state["words"],
+               training=cfg, curve=state["curve"]), open(f"{out}/config.json", "w"), indent=1)
 print("wrote", out, len(o), "tensors")

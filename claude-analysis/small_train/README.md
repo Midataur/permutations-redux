@@ -1,11 +1,15 @@
-# Small models trained on CPU (30 November 2026)
+# Small permutation models
+
+The [50M Apple GPU experiment](local_50m/README.md) follows the CPU runs below. Its [exported weights](weights/small-50m-d128/) use the same architecture as `small2-d128`. The original 2,000-word test file is shared across runs. The fresh 20,000-word samples use different seeds.
+
+## CPU runs (30 November 2026)
 
 Aim: a setup that matches `torn-bigger-13` and is small enough to train in Claude's sandbox (2 CPU cores, no GPU, 7 GB memory).
 **Not reached, but close:** editing the weights of the third attempt directly (`small3-d128-edited`) gives 97.65% of 20,000 fresh words right and 98.2% of the real test file free-running, against `torn-bigger-13`'s 100%. The third attempt alone reached 95.9%, the second 94.9%, the first 76%.
 
 ## Weights (`weights/`)
 
-Both models use the parameter names of `scaling-generator/transformer.py`:
+The exported models use the parameter names of `scaling-generator/transformer.py`.
 - `n_head=4`, `n_blocks=5`, `MASKED_MODEL=True`, `LEGACY_ARCHITECTURE=False`, vocabulary 652, context 50.
 - They load into the repo's `Transformer`, and into `np_transformer.NPTransformer(path, 25, 25, n_head=4, n_blocks=5)`.
 - `config.json` holds the training settings and the learning curve.
@@ -13,6 +17,7 @@ Both models use the parameter names of `scaling-generator/transformer.py`:
 | model | parameters | width | fresh $S_{25}$ words (20,000), teacher-forced | test file, free-running (`force_valid`) | test file slots | training words seen |
 |---|---|---|---|---|---|---|
 | `small3-d128-edited` (weight edits, best) | 1.2M | 128 | 97.65% (slots 99.90%) | 98.2% | 99.93% | no further training |
+| [`small-50m-d128`](local_50m/README.md) (Apple GPU) | 1.2M | 128 | 87.485% (slots 99.455%) | 88.7% | 99.506% | 50M |
 | `small3-d128` (third attempt) | 1.2M | 128 | 95.9% (slots 99.83%) | 96.2% | 99.84% | 7.9M + 2.1M fine-tuning |
 | `small2-d128` (second attempt) | 1.2M | 128 | 94.9% (slots 99.79%) | 95.7% | 99.81% | 7.9M |
 | `small-d64` | 0.34M | 64 | 75.8% (slots 98.87%) | 78.0% | 98.93% | 8.4M |

@@ -1,7 +1,7 @@
 # Tests on two trained models, and a training experiment on four more: `torn-bigger-13` (general transpositions, $S_{25}$) and `elem-partitioned-long-boosted-1` (elementary transpositions)
 
-Run on 2026-11-25 to 2026-11-28. §3.1–3.13 use the two trained checkpoints as they are, with no retraining; §3.14–3.16 use four models that I trained on Spartan from your `hpc-experiment` code (§6.1). Section 2.3 also uses one real training file and the real test file.
-Code, raw results and the figures are in this folder; commands to reproduce are in §7.
+The first experiments ran on 25–28 November 2026. §3.1–3.13 use the two trained checkpoints as they are. §3.14–3.16 use four models trained on Spartan with the `hpc-experiment` code (§6.1). Section 2.3 also uses one real training file and the real test file. §3.29 adds the smaller models trained on CPU and on an Apple GPU through 18 December 2026.
+Code, results and figures are in this folder. §7 gives the commands to reproduce them.
 
 **Version history.**
 
@@ -21,15 +21,17 @@ Code, raw results and the figures are in this folder; commands to reproduce are 
 14. Version 14: decompilation to RASP (§3.22), probes between the two models (§3.23), and the full wandb history (§3.24).
 15. Version 15: probes between the three general models (§3.25), and the decompilation of the two that generalise further (§3.26).
 16. Version 16: a coverage scaling law for $S_n\to S_N$ (§3.27).
-17. Version 17 (this one): whether an output position focuses on its own slot's chain (§3.28).
+17. Version 17 examined whether an output position focuses on its own slot's chain (§3.28).
+18. Version 18 (18 December 2026) compares the small CPU models with a width-128 model trained on 50 million fresh words (§3.29).
 
-**Who wrote which version.** This report was written by Claude, an AI model made by Anthropic, at your request. Versions 1 to 9 were written by Claude Sonnet 5.5 and versions 10 onwards by Claude Opus 5.5. The switch happened on 27 November between 08:20 (version 9) and 09:16 (Test 16), as the model named in the repository's commit records shows. Version 10 re-examined the earlier conclusions at your request (§5 item 13).
+**Who wrote which version.** Claude Sonnet 5.5 wrote versions 1–9 and Claude Opus 5.5 wrote versions 10–17. The switch happened on 27 November between 08:20 (version 9) and 09:16 (Test 16), as the model named in the repository's commit records shows. Version 10 re-examined the earlier conclusions at your request (§5 item 13). OpenAI Codex wrote the version 18 additions from the saved CPU and Apple GPU run records.
 
-**What is new in this version (version 17).** The markers **[NEW]** and **[UPDATED]** show only what changed since version 16. Text without a marker is unchanged from version 16. Each new version clears the previous version's markers.
+**What is new in version 18.** The markers **[NEW]** and **[UPDATED]** refer to changes since version 17.
 
-- **§3.28 [NEW]:** your three questions on the "focus on the current chain" picture, for all five models: where an output position attends, what it gathers, whether it knows other slots' answers, and what happens when its slot is swapped. The slot is chosen in the first blocks that attend to its letters and is final after them; no model computes the answer of a slot it is not predicting.
-- **§1 [UPDATED]:** new item 40.
-- **§7 [UPDATED]:** the new scripts.
+- **§3.29 [NEW]** compares training schedules, checkpoint selection and attention calibration for the small models.
+- **§1 [UPDATED]** adds item 41.
+- **§7 [UPDATED]** gives the small-model scripts and result files.
+
 ## 1. Summary [UPDATED]
 
 1. **Baseline reproduced.** On the paper's real test file the model gets 2,000/2,000 words right, free-running. On freshly generated words free-running accuracy was 3,000/3,000. Teacher-forced word accuracy was 19,999/20,000, with 499,999/500,000 positions correct.
@@ -83,7 +85,8 @@ Code, raw results and the figures are in this folder; commands to reproduce are 
 37. **The three general models share their early layers almost entirely and their deep layers only about half (§3.25).** Linear maps between `torn-bigger-13`, `g_m10` and `g_plant10`, on the same 1,500 words, explain 0.8–0.97 of the variance at layers 1–2 but only 0.31–0.50 at layer 5 of the letter positions (a linear function of the letters: 0.10–0.23), about as much as between the general and the elementary model (§3.23). `torn-bigger-13`'s deep states are better predicted by the other two than they predict theirs, and the two retrained models are closer to each other than to it.
 38. **Generalising further does not make the models sparser (§3.26).** At the same pruning strength `g_m10` and `g_plant10` keep as many edges as `torn-bigger-13` (about 580 and 360) but lose more faithfulness: only `torn-bigger-13` stays above the paper's bar at 579 edges (0.957 of words, against 0.836 and 0.830), and its program is the shortest (213,335 lines, against 530,380 and 3.7 million). Unpruned, `g_m10` matches as well as `torn-bigger-13` (0.957), while `g_plant10` reaches only 0.884: its LayerNorm already does work a linear one cannot.
 39. **Coverage gives a scaling law in which the size of the target group drops out (§3.27).** Training words on $S_n$, relabelled, cover test words on $S_N$ of $m$ letters up to a mass $\varepsilon$ iff $n\ge n^*(\lambda,\varepsilon)$, where $\lambda=2m/N$ is the expected number of hops per test slot; as $N\to\infty$ the uncovered mass is $P(\text{Poisson}(\lambda)\ge n)$. For words of $N$ letters ($\lambda\approx2$) $n^*$ is 7, 10 and 13 for $\varepsilon=10^{-2}$, $10^{-4}$ and $10^{-6}$, for every $N$; with a fixed word length larger groups are easier. The rate at which covered chains occur falls like $n/N$, so the training set needed grows linearly in $N/n$. This is a law for coverage, which the models are known both to exceed and, without locality, to fall short of.
-40. **[NEW] Each output position computes its own slot's chain and nothing else (§3.28).** In all five models, the output position of slot $k$ attends sharply to the letters that touch point $k$ from the first block that does so (block 2 in `torn-bigger-13`, 12 times uniform on the first hop letter; block 1 already in `g_m10` and `g_plant10`; block 3 in the eight-block model). It then holds its own slot's letters and chain, but not the next slot's. Swapping its position embedding for another slot's, at the input or before that block, makes the model give the other slot's answer (83–95%); after that block it changes nothing. No model knows the answer of a slot it is not predicting, even one decided by a single letter, beyond what the answers already in the input imply. This holds also under an MLP probe that reads the own answer one layer before the end.
+40. **Each output position computes its own slot's chain and nothing else (§3.28).** In all five models, the output position of slot $k$ attends sharply to the letters that touch point $k$ from the first block that does so (block 2 in `torn-bigger-13`, 12 times uniform on the first hop letter; block 1 already in `g_m10` and `g_plant10`; block 3 in the eight-block model). It then holds its own slot's letters and chain, but not the next slot's. Swapping its position embedding for another slot's, at the input or before that block, makes the model give the other slot's answer (83–95%); after that block it changes nothing. No model knows the answer of a slot it is not predicting, even one decided by a single letter, beyond what the answers already in the input imply. This holds also under an MLP probe that reads the own answer one layer before the end.
+41. **[NEW] The earlier width-128 model still has the highest accuracy among the small models (§3.29).** The best small CPU model got 97.65% of 20,000 fresh words right under teacher forcing and 98.2% of the original 2,000 words with constrained greedy decoding. A separate run of the same size trained on 50 million words with cosine decay reached 87.485% and 88.7% respectively. The runs differ in seed, schedule and checkpoint selection. Only the CPU model received targeted fine-tuning and attention calibration.
 
 ## 2. Setup and provenance
 
@@ -1422,7 +1425,7 @@ These are the limits as $N\to\infty$; at finite $N$, $n^*$ is slightly smaller (
 
 **Limits.** Test and training letters uniform over tokens, as in the paper; the large-$N$ forms are approximations, and the table and figure use the exact chain.
 
-### 3.28 Does an output position focus on its own slot's chain? (Test 24) [NEW]
+### 3.28 Does an output position focus on its own slot's chain? (Test 24)
 
 **Why.** Your three questions about the "focus on the current chain" picture: (1) at what layer the network knows which slot it is predicting, and whether it attends to that slot's letters in the first layer; (2) whether it knows the answers of slots it is not predicting; (3) whether it can be made to predict another slot's answer.
 
@@ -1497,6 +1500,26 @@ Swaps to an earlier slot give the same (0.94–0.99 at the input). After a swap 
 - The probes are linear except for the MLP check on three models.
 - The swap moves only the position embedding, not the fed token ($p_{k-1}$ stays). The remaining 5–17% of swaps at the input that do not follow the new slot may use the fed token or the earlier answers.
 - Words are natural words only, not planted long chains.
+
+### 3.29 Small models on CPU and an Apple GPU [NEW]
+
+**Question.** How closely can a smaller general-transposition model match the paper's accuracy on whole permutations? The width-128 models have five blocks, four heads and 1,163,008 trainable parameters. Each training word uses a fresh random subset of ten of the 25 points. The task, mask and attention scaling follow §2.1.
+
+**Scoring.** A word is right only if all 25 entries are right. The first score below uses unrestricted argmax with the true preceding outputs on 20,000 fresh $S_{25}$ words. The second uses greedy decoding from START, excluding previously used values (`force_valid=True`), on the same 2,000 original test words as §2.3. The CPU runs used seed 777 for the fresh set and the Apple run used 61321. The original file gives a direct comparison on identical words.
+
+**CPU runs, 30 November–1 December 2026.** In `small_train/`, a four-block width-64 run without a curriculum stayed near the 0.72 training-distribution slot plateau (§3.24) for 62,000 steps. The growing curriculum starts by retaining one sampled letter and replacing the rest with identities on the same points. It gradually raises the number of letters that can be retained, then phases out the easier words. With five blocks the first width-64 run reached 75.815% and 77.95%. The first width-128 run, with an early learning-rate reduction, reached 67.775% and 70.2%.
+
+- **Automatic schedule.** `train2.py` raised the batch from 64 to 256 once validation slot accuracy on the training distribution reached 90%. After the curriculum it divided the learning rate by $\sqrt{10}$ on a plateau. The checkpoint chosen on a separate 2,000-word $S_{25}$ set (seed 12345) at 7,936,000 words reached 94.935% and 95.7%.
+- **Fine-tuning.** One-hop errors were concentrated in the left half of the word. `train3.py` mixed ordinary training words with short, left-biased ones for another 2,112,000 words. This raised the scores to 95.92% and 96.2%.
+- **Calibration.** `small3-d128-edited` averages six checkpoints from the same training history and rescales the queries of three heads. Counting blocks and heads from one, the factors were 1.15 for block 4 head 1 and block 5 head 2, and 0.7 for block 1 head 4. The edits used 5,000 tuning words (seed 2024) and a separate 5,000-word check (seed 4048). The final scores were **97.65% and 98.2%**, with 470 and 36 wrong words. This remains the best small model in these runs.
+
+**Apple GPU run, 18 December 2026.** The 50M run started from scratch with seed 42 on MPS. It used the width-128 architecture and a fixed budget of 50,000,000 fresh words (220,066 updates). The curriculum grew for 20,000 updates, then its share fell from half to zero by update 36,000. At update 33,000 the slot score reached 90.401% on 4,000 fixed training-distribution validation words (seed 61319), triggering the increase from batch 64 to 256. AdamW used weight decay 0.05 and warmed up to $10^{-3}$ in 500 updates. The rate stayed there through update 36,000, then decayed by a cosine schedule to $10^{-5}$ at 50M.
+
+The fixed 2,000-word $S_{25}$ monitor (seed 61320) gave raw exact-word scores of 46.50%, 54.75%, 54.80%, 61.00%, 69.95% and 88.85% at 5M, 10M, 20M, 30M, 40M and 50M words. These scores played no part in training or checkpoint selection. Between 40M and 50M, word accuracy rose by 18.90 percentage points on this monitor while validation accuracy on the training distribution rose from 99.275% to 99.925% (see `small_train/local_50m/fig_50m.svg`).
+
+**Final tests.** The prescribed 50M checkpoint reached **87.485% and 88.7%** (2,503 and 226 wrong words). On the fresh set, slot accuracy was 99.455% and masking used values raised whole-word accuracy to 88.065%. On the original file, unrestricted teacher forcing gave 88.3%. Masking with true prefixes and running the greedy decoder both gave 88.7%. The two constrained methods agree on exact words because the true and generated prefixes coincide until the first mistake. That argument does not apply to individual slots after a mistake.
+
+**Limits.** Even the earlier width-128 checkpoint before fine-tuning exceeded the 50M result on the original file. A single run with a different seed, schedule, training budget and selection rule cannot isolate the effect of extra data or cosine decay. The earlier recipe also used $S_{25}$ examples for selection and calibration. The planned continuation to 60M retains the optimiser and data stream at a fixed $10^{-5}$. It will reuse the evaluation sets for a paired comparison. No 60M result is available in this version.
 
 ## 4. What this means for the density idea
 
@@ -1674,7 +1697,9 @@ At about 60 snapshots per arm it records accuracy on fixed test sets split by ho
 
 ## 7. Reproducing [UPDATED]
 
-Run from this folder (`claude-analysis/`). Scripts find the checkpoint at `../scaling-generator/trained-models/torn-bigger-13/model.safetensors`; set `TORN_MODEL` to override. Needs only `numpy` (plus `matplotlib` for figures); no PyTorch. To get the real data for `data_stats.py`, run `git cat-file blob 5863de5:scaling-generator/data/torn_bigger/<file>` in a clone of `Midataur/permutations` for `train_data1.csv`, `train_data1_perms.csv`, `test_data.csv` and `test_data_perms.csv`.
+Run from this folder (`claude-analysis/`). The original NumPy scripts find the checkpoint at `../scaling-generator/trained-models/torn-bigger-13/model.safetensors` and accept a `TORN_MODEL` override. They use `matplotlib` for figures. To get the real data for `data_stats.py`, run `git cat-file blob 5863de5:scaling-generator/data/torn_bigger/<file>` in a clone of `Midataur/permutations` for `train_data1.csv`, `train_data1_perms.csv`, `test_data.csv` and `test_data_perms.csv`.
+
+**[NEW] Small models (§3.29).** The training code uses PyTorch and NumPy. `small_train/README.md` documents the CPU runs, `small_train/runs/*_final_eval.json` gives their scores and `small_train/weights/` holds the exported models. For the Apple run, see `small_train/local_50m/README.md`. From `small_train/local_50m/`, `bash run_50m.sh` launches `train_50m.py`. The records in `50m-runs/d128-seed42/` include `learning_curve.csv` for validation and monitoring and `results.json` for both final tests. `dashboard.html` displays the recorded scores. The planned `bash run_60m.sh` continuation requires the parent checkpoint `words_50000000.pt`.
 
 | file | purpose |
 |---|---|
@@ -1739,7 +1764,7 @@ Run from this folder (`claude-analysis/`). Scripts find the checkpoint at `../sc
 | `cross_probe_general.py N [GROUP]` (GROUP: `letters` or `outputs`), `make_cross_probe_general_figure.py` | probes between the three general models (§3.25; 1,500 words, about 40 minutes per group; the letters needed more than the memory I had with both groups at once); `cross_probe_general.json`, `fig_cross_probe_general.png` |
 | `decompile/sweep_*.sh`, `decompile/make_decompile_general_figure.py` | the pruning runs of §3.26 (`prune_stage1.py` on `g_m10` and `g_plant10`; at $\lambda=0$ the gates are held open and the fit runs a fixed number of steps); `fig_decompile_general.png` |
 | `scaling_law.py`, `make_scaling_figure.py` | the exact coverage count for any $n$, $N$ and word lengths, $n^*$ and the ratio $R$ (§3.27; seconds); `scaling_law.json`, `fig_scaling_law.png` |
-| `slot_focus.py MODEL [N]` (MODEL: `general`, `elem`, `g_m10`, `g_plant10`, `g_plant10_b8`), `slot_focus_ctrl.py`, `slot_focus_mlp.py`, `slot_focus_answer_baseline.py`, `slot_focus_common.py`, `make_slot_focus_figure.py` | attention, probes and slot swaps at the output positions (§3.28; 3–7 minutes per model; the MLP probes about 15 minutes per model); `slot_focus/*.json`, `fig_slot_focus.png` **[NEW]** |
+| `slot_focus.py MODEL [N]` (MODEL: `general`, `elem`, `g_m10`, `g_plant10`, `g_plant10_b8`), `slot_focus_ctrl.py`, `slot_focus_mlp.py`, `slot_focus_answer_baseline.py`, `slot_focus_common.py`, `make_slot_focus_figure.py` | attention, probes and slot swaps at the output positions (§3.28; 3–7 minutes per model; the MLP probes about 15 minutes per model); `slot_focus/*.json`, `fig_slot_focus.png` |
 
 The data of §3.21 are in `Midataur/permutations` at commit `4ee9609` (`scaling-generator/data/elem_big/`) and `058a27f` (`elem_wacky/`, `elem_partitioned/`); the checkpoints are in the Spartan model folder (`elem-big-1`, `-2`, `elem-wacky-2`, `elem-partitioned-1`).
 
